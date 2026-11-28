@@ -206,10 +206,6 @@ main{max-width:560px; margin:0 auto; padding:16px 14px 40px}
    The slim progress line (.track.slim) always stays visible. */
 #view-reader.bars-off .rbar{opacity:0; pointer-events:none; transform:translateY(-10px)}
 #view-reader.bars-off .rbar.bottom{transform:translateY(10px)}
-/* Dark reading theme (chosen in Settings): the scanned page is inverted,
-   so the page turns black and the letters white. */
-#view-reader.dark{background:#000}
-#view-reader.dark #pageImg{filter:invert(1); background:#000}
 button.cbtn{font-family:inherit}
 .track.slim{
   position:absolute; left:0; right:0; bottom:0; z-index:4;
@@ -348,17 +344,36 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
     <div class="setcard">
       <img src="assets/icon-512.png" alt="আল কোরআন লোগো">
       <h3>Al Quran</h3>
-      <p>সংস্করণ ১.২<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
+      <p>সংস্করণ ১.৩<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
       <div class="cbtns">
         <a class="cbtn" href="https://github.com/Kholil-143/Al-Quran/releases/latest" target="_blank" rel="noopener">⬆️ আপডেট করুন</a>
       </div>
     </div>
     <div class="setcard">
-      <h3>পড়ার থিম</h3>
-      <p>কোরআন শরীফ পড়ার সময় পৃষ্ঠার রঙ বেছে নিন — কালো থিমে পৃষ্ঠা কালো আর অক্ষর সাদা দেখাবে।</p>
+      <h3>পড়ার সুবিধা</h3>
+      <p>স্ক্রিন জাগিয়ে রাখা: চালু থাকলে কোরআন পড়ার সময় স্ক্রিন নিজে থেকে বন্ধ হবে না।</p>
       <div class="cbtns">
-        <button class="cbtn" id="thLight" type="button">☀️ সাদা</button>
-        <button class="cbtn ghost" id="thDark" type="button">🌙 কালো</button>
+        <button class="cbtn" id="wkOn" type="button">স্ক্রিন জাগিয়ে রাখা: চালু</button>
+        <button class="cbtn ghost" id="wkOff" type="button">বন্ধ</button>
+      </div>
+      <p style="margin-top:14px">ট্যাপে পৃষ্ঠা উল্টানো: চালু থাকলে পড়ার সময় পৃষ্ঠার ডান পাশে ট্যাপে পরের পৃষ্ঠা, বাম পাশে ট্যাপে আগের পৃষ্ঠা, আর মাঝখানে ট্যাপে উপরের বার আসবে-যাবে।</p>
+      <div class="cbtns">
+        <button class="cbtn" id="ttOn" type="button">ট্যাপে উল্টানো: চালু</button>
+        <button class="cbtn ghost" id="ttOff" type="button">বন্ধ</button>
+      </div>
+      <p style="margin-top:14px">পৃষ্ঠার উজ্জ্বলতা: <b id="brVal">১০০%</b></p>
+      <input type="range" id="brRange" min="60" max="140" step="5" value="100" style="width:100%">
+      <p style="margin-top:14px">পৃষ্ঠা নম্বরসহ সব সংখ্যা কোন ভাষায় দেখাবে:</p>
+      <div class="cbtns">
+        <button class="cbtn" id="nlBn" type="button">বাংলা (১২৩)</button>
+        <button class="cbtn ghost" id="nlEn" type="button">English (123)</button>
+      </div>
+    </div>
+    <div class="setcard">
+      <h3>বুকমার্ক</h3>
+      <p>সব বুকমার্ক একসাথে মুছে ফেলতে চাইলে নিচের বোতামে পরপর দুইবার চাপুন।</p>
+      <div class="cbtns">
+        <button class="cbtn" id="bmClear" type="button">🗑️ সব বুকমার্ক মুছে ফেলুন</button>
       </div>
     </div>
     <div class="owner">
@@ -422,20 +437,18 @@ var SURA_BN = ['আল-ফাতিহা','আল-বাকারা','আল�
 var SURAH_CNT = [7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6];
 var SURAH_REV = ["Makki", "Madani", "Madani", "Madani", "Madani", "Makki", "Makki", "Madani", "Madani", "Makki", "Makki", "Makki", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Makki", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Madani", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Makki", "Madani", "Madani", "Madani", "Madani", "Madani", "Madani", "Madani", "Madani", "Madani", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Makki", "Makki", "Makki", "Makki"];
 
-function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }); }
+function bn(n){ if (getNumLang() === 'en') return String(n); return String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }); }
 function toEn(v){ return String(v).replace(/[০-৯]/g, function(d){ return '০১২৩৪৫৬৭৮৯'.indexOf(d); }); }
 function $(id){ return document.getElementById(id); }
 
 var VIEWS = ['home','surah','para','goto','bookmarks','settings','contact'];
-/* Back-button handling (v1.2 rewrite): the app keeps its OWN stack of
-   screens (navStack) and arms a single spare history entry (the
-   sentinel). A hardware back press pops the sentinel, which fires
-   popstate; the app then steps its own stack back one screen and
-   re-arms the sentinel — so back NEVER leaves the app from a sub-screen
-   or the reader, and it always returns to the screen the user actually
-   came from. At the home screen the sentinel is not re-armed, so one
-   more back press exits the app normally. No Capacitor App plugin is
-   available in this build, so this uses only web history. */
+/* Back-button handling: the app keeps its OWN stack of screens
+   (navStack). Two channels deliver a hardware back press to
+   handleBack(): (1) the Capacitor App plugin backButton listener
+   (native, v1.3) — Android hands the press to the page instead of
+   closing the app; at the home screen the app exits via exitApp.
+   (2) a web-history sentinel + popstate as a fallback. A 350 ms
+   guard stops one press being handled twice. */
 var currentView = 'home';
 var navStack = ['home'];
 var sentinelArmed = false;
@@ -456,8 +469,10 @@ function renderView(name){
   document.body.style.overflow = '';
   window.scrollTo({ top: 0 });
   if (name === 'bookmarks') buildBookmarks();
+  if (name === 'settings') applySettingsUI();
   if (name === 'home') buildResume();
   currentView = name;
+  keepAwake(false);
 }
 function show(name){
   if (name === currentView){ renderView(name); return; }
@@ -469,17 +484,29 @@ function goBack(){
   if (navStack.length > 1){ navStack.pop(); renderTop(); }
   else renderView('home');
 }
-window.addEventListener('popstate', function(){
+var lastBackAt = 0;
+function handleBack(fromNative){
+  var now = Date.now();
+  if (now - lastBackAt < 350) return;
+  lastBackAt = now;
   sentinelArmed = false;
   if (navStack.length > 1){
     navStack.pop();
     renderTop();
     armSentinel();
+  } else if (fromNative){
+    try { Capacitor.nativePromise('App', 'exitApp', {}); } catch (e) {}
   } else {
     toast('বের হতে আবার ব্যাক চাপুন');
   }
-});
+}
+window.addEventListener('popstate', function(){ handleBack(false); });
 armSentinel();
+try {
+  if (window.Capacitor && Capacitor.nativeCallback){
+    Capacitor.nativeCallback('App', 'addListener', { eventName: 'backButton' }, function(){ handleBack(true); });
+  }
+} catch (e) {}
 document.querySelectorAll('[data-go]').forEach(function(b){
   b.addEventListener('click', function(){ show(b.getAttribute('data-go')); });
 });
@@ -584,20 +611,51 @@ function buildResume(){
 $('resumeStrip').addEventListener('click', function(){ var lp = lastPage(); if (lp > 0) openReader(lp); });
 buildResume();
 
-/* ===== reading theme (Settings only) =====
-   Dark mode inverts the scanned page image, so the page turns black
-   and the letters white. The choice is saved on the phone and applied
-   to the reader only. */
-function getTheme(){ try { return localStorage.getItem('aq_theme') || 'light'; } catch (e) { return 'light'; } }
-function applyTheme(){
-  var dark = getTheme() === 'dark';
-  $('view-reader').classList.toggle('dark', dark);
-  var l = $('thLight'), d = $('thDark');
-  if (l && d){ l.classList.toggle('ghost', dark); d.classList.toggle('ghost', !dark); }
+try { localStorage.removeItem('aq_theme'); } catch (e) {}
+
+/* ===== reading settings (Settings screen) ===== */
+function getSet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+function putSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+function getAwake(){ return getSet('aq_awake', '1') === '1'; }
+function getTapTurn(){ return getSet('aq_tapturn', '1') === '1'; }
+function getBright(){ var b = parseInt(getSet('aq_bright', '100'), 10); return isNaN(b) ? 100 : b; }
+function getNumLang(){ return getSet('aq_numlang', 'bn'); }
+var wakeLock = null;
+function keepAwake(on){
+  try {
+    if (on && 'wakeLock' in navigator){
+      if (!wakeLock){ navigator.wakeLock.request('screen').then(function(w){ wakeLock = w; }).catch(function(){}); }
+    } else if (wakeLock){ wakeLock.release(); wakeLock = null; }
+  } catch (e) {}
 }
-$('thLight').addEventListener('click', function(){ try { localStorage.setItem('aq_theme', 'light'); } catch (e) {} applyTheme(); toast('সাদা থিম চালু হয়েছে'); });
-$('thDark').addEventListener('click', function(){ try { localStorage.setItem('aq_theme', 'dark'); } catch (e) {} applyTheme(); toast('কালো থিম চালু হয়েছে'); });
-applyTheme();
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && currentView === 'reader') keepAwake(getAwake()); });
+function applyBright(){ $('pageImg').style.filter = 'brightness(' + (getBright() / 100) + ')'; }
+function pairUI(onId, offId, isOn){ var a = $(onId), b = $(offId); if (a && b){ a.classList.toggle('ghost', !isOn); b.classList.toggle('ghost', isOn); } }
+function applySettingsUI(){
+  pairUI('wkOn', 'wkOff', getAwake());
+  pairUI('ttOn', 'ttOff', getTapTurn());
+  pairUI('nlBn', 'nlEn', getNumLang() === 'bn');
+  var sl = $('brRange'); if (sl){ sl.value = getBright(); $('brVal').textContent = bn(getBright()) + '%'; }
+}
+$('wkOn').addEventListener('click', function(){ putSet('aq_awake', '1'); applySettingsUI(); toast('স্ক্রিন জাগিয়ে রাখা চালু হয়েছে'); });
+$('wkOff').addEventListener('click', function(){ putSet('aq_awake', '0'); applySettingsUI(); keepAwake(false); toast('স্ক্রিন জাগিয়ে রাখা বন্ধ হয়েছে'); });
+$('ttOn').addEventListener('click', function(){ putSet('aq_tapturn', '1'); applySettingsUI(); toast('ট্যাপে পৃষ্ঠা উল্টানো চালু হয়েছে'); });
+$('ttOff').addEventListener('click', function(){ putSet('aq_tapturn', '0'); applySettingsUI(); toast('ট্যাপে পৃষ্ঠা উল্টানো বন্ধ হয়েছে'); });
+$('nlBn').addEventListener('click', function(){ putSet('aq_numlang', 'bn'); applySettingsUI(); renderTop(); toast('সংখ্যা এখন বাংলায় দেখাবে'); });
+$('nlEn').addEventListener('click', function(){ putSet('aq_numlang', 'en'); applySettingsUI(); renderTop(); toast('সংখ্যা এখন ইংরেজিতে দেখাবে'); });
+$('brRange').addEventListener('input', function(){ putSet('aq_bright', String(this.value)); $('brVal').textContent = bn(this.value) + '%'; applyBright(); });
+var bmArm = false, bmTimer = null;
+$('bmClear').addEventListener('click', function(){
+  if (!bmArm){
+    bmArm = true; this.textContent = 'নিশ্চিত? আবার চাপুন — সব মুছে যাবে';
+    bmTimer = setTimeout(function(){ bmArm = false; $('bmClear').textContent = '🗑️ সব বুকমার্ক মুছে ফেলুন'; }, 3000);
+    return;
+  }
+  clearTimeout(bmTimer); bmArm = false; this.textContent = '🗑️ সব বুকমার্ক মুছে ফেলুন';
+  try { localStorage.removeItem('aq_bookmarks'); } catch (e) {}
+  toast('সব বুকমার্ক মুছে ফেলা হয়েছে');
+});
+applyBright();
 
 /* ===== reader ===== */
 var cur = 1;
@@ -617,6 +675,7 @@ function renderReaderView(){
   $('view-reader').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   currentView = 'reader';
+  keepAwake(getAwake());
 }
 function openReader(p){
   if (p < 1) p = 1; if (p > TOTAL) p = TOTAL;
@@ -680,19 +739,26 @@ $('bmBtn').addEventListener('click', function(){
       else if (dx < 0 && cur > 1){ cur--; renderPage(); }
     }
   }
-  function release(dx, dy, dt){
+  function release(dx, dy, dt, x){
     /* A quick tap (almost no movement) toggles the overlay bars;
        anything bigger is treated as a swipe for page turning. */
-    if (Math.abs(dx) < 14 && Math.abs(dy) < 14 && dt < 600){ toggleBars(); return; }
+    if (Math.abs(dx) < 14 && Math.abs(dy) < 14 && dt < 600){
+      if (getTapTurn()){
+        var w = stage.clientWidth || window.innerWidth;
+        if (x < w * 0.35){ if (cur > 1){ cur--; renderPage(); } return; }
+        if (x > w * 0.65){ if (cur < TOTAL){ cur++; renderPage(); } return; }
+      }
+      toggleBars(); return;
+    }
     turn(dx, dy);
   }
   stage.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
-  stage.addEventListener('touchend', function(e){ lastTouch = Date.now(); var t = e.changedTouches[0]; release(t.clientX - sx, t.clientY - sy, Date.now() - st); }, { passive: true });
+  stage.addEventListener('touchend', function(e){ lastTouch = Date.now(); var t = e.changedTouches[0]; release(t.clientX - sx, t.clientY - sy, Date.now() - st, t.clientX); }, { passive: true });
   /* After a touch, Android also fires synthetic mouse events for the
      same tap — without this guard every tap toggled the bars TWICE
      (on, then instantly off), so they never seemed to come back. */
   stage.addEventListener('mousedown', function(e){ if (Date.now() - lastTouch < 800) return; mouseActive = true; sx = e.clientX; sy = e.clientY; st = Date.now(); });
-  stage.addEventListener('mouseup', function(e){ if (Date.now() - lastTouch < 800 || !mouseActive) return; mouseActive = false; release(e.clientX - sx, e.clientY - sy, Date.now() - st); });
+  stage.addEventListener('mouseup', function(e){ if (Date.now() - lastTouch < 800 || !mouseActive) return; mouseActive = false; release(e.clientX - sx, e.clientY - sy, Date.now() - st, e.clientX); });
 })();
 </script>
 </body>
