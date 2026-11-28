@@ -191,7 +191,7 @@ main{max-width:560px; margin:0 auto; padding:16px 14px 40px}
 #stage{position:absolute; inset:0; width:100%; height:100%}
 #pageImg{
   position:absolute; inset:0; width:100%; height:100%;
-  object-fit:contain; object-position:center center;
+  object-fit:fill; object-position:center center;
   display:block; margin:auto; background:#02120d;
   -webkit-user-drag:none; user-select:none;
 }
@@ -206,6 +206,11 @@ main{max-width:560px; margin:0 auto; padding:16px 14px 40px}
    The slim progress line (.track.slim) always stays visible. */
 #view-reader.bars-off .rbar{opacity:0; pointer-events:none; transform:translateY(-10px)}
 #view-reader.bars-off .rbar.bottom{transform:translateY(10px)}
+/* Dark reading theme (chosen in Settings): the scanned page is inverted,
+   so the page turns black and the letters white. */
+#view-reader.dark{background:#000}
+#view-reader.dark #pageImg{filter:invert(1); background:#000}
+button.cbtn{font-family:inherit}
 .track.slim{
   position:absolute; left:0; right:0; bottom:0; z-index:4;
   height:4px; border-radius:0; background:rgba(247,241,220,.16);
@@ -343,9 +348,17 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
     <div class="setcard">
       <img src="assets/icon-512.png" alt="আল কোরআন লোগো">
       <h3>Al Quran</h3>
-      <p>সংস্করণ ১.০<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
+      <p>সংস্করণ ১.২<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
       <div class="cbtns">
         <a class="cbtn" href="https://github.com/Kholil-143/Al-Quran/releases/latest" target="_blank" rel="noopener">⬆️ আপডেট করুন</a>
+      </div>
+    </div>
+    <div class="setcard">
+      <h3>পড়ার থিম</h3>
+      <p>কোরআন শরীফ পড়ার সময় পৃষ্ঠার রঙ বেছে নিন — কালো থিমে পৃষ্ঠা কালো আর অক্ষর সাদা দেখাবে।</p>
+      <div class="cbtns">
+        <button class="cbtn" id="thLight" type="button">☀️ সাদা</button>
+        <button class="cbtn ghost" id="thDark" type="button">🌙 কালো</button>
       </div>
     </div>
     <div class="owner">
@@ -414,13 +427,27 @@ function toEn(v){ return String(v).replace(/[০-৯]/g, function(d){ return '�
 function $(id){ return document.getElementById(id); }
 
 var VIEWS = ['home','surah','para','goto','bookmarks','settings','contact'];
-/* In-app view history: every sub-view is pushed onto the browser history
-   stack, so the phone's hardware back button steps back one screen
-   (sub-view -> home, reader -> the screen it was opened from) instead of
-   exiting the app. On the home screen nothing is pushed, so back exits
-   normally. No Capacitor App plugin is used (not available here). */
+/* Back-button handling (v1.2 rewrite): the app keeps its OWN stack of
+   screens (navStack) and arms a single spare history entry (the
+   sentinel). A hardware back press pops the sentinel, which fires
+   popstate; the app then steps its own stack back one screen and
+   re-arms the sentinel — so back NEVER leaves the app from a sub-screen
+   or the reader, and it always returns to the screen the user actually
+   came from. At the home screen the sentinel is not re-armed, so one
+   more back press exits the app normally. No Capacitor App plugin is
+   available in this build, so this uses only web history. */
 var currentView = 'home';
-var histDepth = 0;
+var navStack = ['home'];
+var sentinelArmed = false;
+function armSentinel(){
+  if (sentinelArmed) return;
+  try { history.pushState({ aq: 1 }, ''); sentinelArmed = true; } catch (e) {}
+}
+function renderTop(){
+  var top = navStack[navStack.length - 1];
+  if (top === 'reader') renderReaderView();
+  else renderView(top);
+}
 function renderView(name){
   VIEWS.forEach(function(v){ $('view-' + v).classList.toggle('hidden', v !== name); });
   $('view-reader').classList.add('hidden');
@@ -434,23 +461,25 @@ function renderView(name){
 }
 function show(name){
   if (name === currentView){ renderView(name); return; }
-  try { history.pushState({ v: name }, ''); histDepth++; } catch (e) {}
+  navStack.push(name);
   renderView(name);
+  armSentinel();
 }
 function goBack(){
-  if (histDepth > 0){ history.back(); }
-  else {
-    try { history.replaceState({ v: 'home' }, ''); } catch (e) {}
-    renderView('home');
-  }
+  if (navStack.length > 1){ navStack.pop(); renderTop(); }
+  else renderView('home');
 }
-window.addEventListener('popstate', function(e){
-  if (histDepth > 0) histDepth--;
-  var v = (e.state && e.state.v) ? e.state.v : 'home';
-  if (v === 'reader'){ renderReaderView(); renderPage(); }
-  else renderView(v);
+window.addEventListener('popstate', function(){
+  sentinelArmed = false;
+  if (navStack.length > 1){
+    navStack.pop();
+    renderTop();
+    armSentinel();
+  } else {
+    toast('বের হতে আবার ব্যাক চাপুন');
+  }
 });
-try { history.replaceState({ v: 'home' }, ''); } catch (e) {}
+armSentinel();
 document.querySelectorAll('[data-go]').forEach(function(b){
   b.addEventListener('click', function(){ show(b.getAttribute('data-go')); });
 });
@@ -555,6 +584,21 @@ function buildResume(){
 $('resumeStrip').addEventListener('click', function(){ var lp = lastPage(); if (lp > 0) openReader(lp); });
 buildResume();
 
+/* ===== reading theme (Settings only) =====
+   Dark mode inverts the scanned page image, so the page turns black
+   and the letters white. The choice is saved on the phone and applied
+   to the reader only. */
+function getTheme(){ try { return localStorage.getItem('aq_theme') || 'light'; } catch (e) { return 'light'; } }
+function applyTheme(){
+  var dark = getTheme() === 'dark';
+  $('view-reader').classList.toggle('dark', dark);
+  var l = $('thLight'), d = $('thDark');
+  if (l && d){ l.classList.toggle('ghost', dark); d.classList.toggle('ghost', !dark); }
+}
+$('thLight').addEventListener('click', function(){ try { localStorage.setItem('aq_theme', 'light'); } catch (e) {} applyTheme(); toast('সাদা থিম চালু হয়েছে'); });
+$('thDark').addEventListener('click', function(){ try { localStorage.setItem('aq_theme', 'dark'); } catch (e) {} applyTheme(); toast('কালো থিম চালু হয়েছে'); });
+applyTheme();
+
 /* ===== reader ===== */
 var cur = 1;
 function pageUrl(p){ return PAGE_DIR + 'page' + ('00' + p).slice(-3) + '.jpg'; }
@@ -577,11 +621,10 @@ function renderReaderView(){
 function openReader(p){
   if (p < 1) p = 1; if (p > TOTAL) p = TOTAL;
   cur = p;
-  if (currentView !== 'reader'){
-    try { history.pushState({ v: 'reader' }, ''); histDepth++; } catch (e) {}
-  }
+  if (navStack[navStack.length - 1] !== 'reader') navStack.push('reader');
   renderReaderView();
   renderPage();
+  armSentinel();
 }
 function renderPage(){
   try { localStorage.setItem('aq_last_page', String(cur)); } catch (e) {}
@@ -604,18 +647,19 @@ function renderPage(){
    whole display. A single tap on the page toggles them show/hide.
    The slim progress line at the very bottom always stays visible. */
 var barsTimer = null;
+var barsOn = true;
 function showBars(){
+  barsOn = true;
   $('view-reader').classList.remove('bars-off');
   if (barsTimer) clearTimeout(barsTimer);
-  barsTimer = setTimeout(function(){ $('view-reader').classList.add('bars-off'); }, 3000);
+  barsTimer = setTimeout(hideBars, 3000);
 }
-function toggleBars(){
-  if ($('view-reader').classList.contains('bars-off')) showBars();
-  else {
-    if (barsTimer) clearTimeout(barsTimer);
-    $('view-reader').classList.add('bars-off');
-  }
+function hideBars(){
+  barsOn = false;
+  if (barsTimer) clearTimeout(barsTimer);
+  $('view-reader').classList.add('bars-off');
 }
+function toggleBars(){ if (barsOn) hideBars(); else showBars(); }
 $('readerBack').addEventListener('click', function(){ goBack(); });
 $('bmBtn').addEventListener('click', function(){
   var a = getBookmarks();
@@ -628,23 +672,27 @@ $('bmBtn').addEventListener('click', function(){
    Arabic mushaf, the page turns rightward:
    swipe RIGHT = next page, swipe LEFT = previous page. */
 (function(){
-  var sx = 0, sy = 0, stage = $('stage');
+  var sx = 0, sy = 0, st = 0, stage = $('stage');
+  var lastTouch = 0, mouseActive = false;
   function turn(dx, dy){
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4){
       if (dx > 0 && cur < TOTAL){ cur++; renderPage(); }
       else if (dx < 0 && cur > 1){ cur--; renderPage(); }
     }
   }
-  function release(dx, dy){
-    /* A tap (almost no movement) toggles the overlay bars; anything
-       bigger is treated as a swipe for page turning. */
-    if (Math.abs(dx) < 12 && Math.abs(dy) < 12){ toggleBars(); return; }
+  function release(dx, dy, dt){
+    /* A quick tap (almost no movement) toggles the overlay bars;
+       anything bigger is treated as a swipe for page turning. */
+    if (Math.abs(dx) < 14 && Math.abs(dy) < 14 && dt < 600){ toggleBars(); return; }
     turn(dx, dy);
   }
-  stage.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
-  stage.addEventListener('touchend', function(e){ var t = e.changedTouches[0]; release(t.clientX - sx, t.clientY - sy); }, { passive: true });
-  stage.addEventListener('mousedown', function(e){ sx = e.clientX; sy = e.clientY; });
-  stage.addEventListener('mouseup', function(e){ release(e.clientX - sx, e.clientY - sy); });
+  stage.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+  stage.addEventListener('touchend', function(e){ lastTouch = Date.now(); var t = e.changedTouches[0]; release(t.clientX - sx, t.clientY - sy, Date.now() - st); }, { passive: true });
+  /* After a touch, Android also fires synthetic mouse events for the
+     same tap — without this guard every tap toggled the bars TWICE
+     (on, then instantly off), so they never seemed to come back. */
+  stage.addEventListener('mousedown', function(e){ if (Date.now() - lastTouch < 800) return; mouseActive = true; sx = e.clientX; sy = e.clientY; st = Date.now(); });
+  stage.addEventListener('mouseup', function(e){ if (Date.now() - lastTouch < 800 || !mouseActive) return; mouseActive = false; release(e.clientX - sx, e.clientY - sy, Date.now() - st); });
 })();
 </script>
 </body>
