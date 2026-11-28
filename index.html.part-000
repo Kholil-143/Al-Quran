@@ -176,6 +176,8 @@ main{max-width:560px; margin:0 auto; padding:16px 14px 40px}
 }
 .owner .sub{font-size:13px; color:#e9e2c8; margin:0 0 16px}
 .cbtns{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.cbtns.one{display:flex; justify-content:center}
+.cbtns.one .cbtn{padding-left:30px; padding-right:30px}
 .cbtn{
   display:flex; align-items:center; justify-content:center; gap:7px; text-decoration:none;
   padding:12px 8px; border-radius:999px; font-size:14.5px; font-weight:700;
@@ -344,8 +346,8 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
     <div class="setcard">
       <img src="assets/icon-512.png" alt="আল কোরআন লোগো">
       <h3>Al Quran</h3>
-      <p>সংস্করণ ১.৩<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
-      <div class="cbtns">
+      <p>সংস্করণ ১.৪<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
+      <div class="cbtns one">
         <a class="cbtn" href="https://github.com/Kholil-143/Al-Quran/releases/latest" target="_blank" rel="noopener">⬆️ আপডেট করুন</a>
       </div>
     </div>
@@ -355,11 +357,6 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
       <div class="cbtns">
         <button class="cbtn" id="wkOn" type="button">স্ক্রিন জাগিয়ে রাখা: চালু</button>
         <button class="cbtn ghost" id="wkOff" type="button">বন্ধ</button>
-      </div>
-      <p style="margin-top:14px">ট্যাপে পৃষ্ঠা উল্টানো: চালু থাকলে পড়ার সময় পৃষ্ঠার ডান পাশে ট্যাপে পরের পৃষ্ঠা, বাম পাশে ট্যাপে আগের পৃষ্ঠা, আর মাঝখানে ট্যাপে উপরের বার আসবে-যাবে।</p>
-      <div class="cbtns">
-        <button class="cbtn" id="ttOn" type="button">ট্যাপে উল্টানো: চালু</button>
-        <button class="cbtn ghost" id="ttOff" type="button">বন্ধ</button>
       </div>
       <p style="margin-top:14px">পৃষ্ঠার উজ্জ্বলতা: <b id="brVal">১০০%</b></p>
       <input type="range" id="brRange" min="60" max="140" step="5" value="100" style="width:100%">
@@ -612,12 +609,12 @@ $('resumeStrip').addEventListener('click', function(){ var lp = lastPage(); if (
 buildResume();
 
 try { localStorage.removeItem('aq_theme'); } catch (e) {}
+try { localStorage.removeItem('aq_tapturn'); } catch (e) {}
 
 /* ===== reading settings (Settings screen) ===== */
 function getSet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
 function putSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
 function getAwake(){ return getSet('aq_awake', '1') === '1'; }
-function getTapTurn(){ return getSet('aq_tapturn', '1') === '1'; }
 function getBright(){ var b = parseInt(getSet('aq_bright', '100'), 10); return isNaN(b) ? 100 : b; }
 function getNumLang(){ return getSet('aq_numlang', 'bn'); }
 var wakeLock = null;
@@ -633,14 +630,11 @@ function applyBright(){ $('pageImg').style.filter = 'brightness(' + (getBright()
 function pairUI(onId, offId, isOn){ var a = $(onId), b = $(offId); if (a && b){ a.classList.toggle('ghost', !isOn); b.classList.toggle('ghost', isOn); } }
 function applySettingsUI(){
   pairUI('wkOn', 'wkOff', getAwake());
-  pairUI('ttOn', 'ttOff', getTapTurn());
   pairUI('nlBn', 'nlEn', getNumLang() === 'bn');
   var sl = $('brRange'); if (sl){ sl.value = getBright(); $('brVal').textContent = bn(getBright()) + '%'; }
 }
 $('wkOn').addEventListener('click', function(){ putSet('aq_awake', '1'); applySettingsUI(); toast('স্ক্রিন জাগিয়ে রাখা চালু হয়েছে'); });
 $('wkOff').addEventListener('click', function(){ putSet('aq_awake', '0'); applySettingsUI(); keepAwake(false); toast('স্ক্রিন জাগিয়ে রাখা বন্ধ হয়েছে'); });
-$('ttOn').addEventListener('click', function(){ putSet('aq_tapturn', '1'); applySettingsUI(); toast('ট্যাপে পৃষ্ঠা উল্টানো চালু হয়েছে'); });
-$('ttOff').addEventListener('click', function(){ putSet('aq_tapturn', '0'); applySettingsUI(); toast('ট্যাপে পৃষ্ঠা উল্টানো বন্ধ হয়েছে'); });
 $('nlBn').addEventListener('click', function(){ putSet('aq_numlang', 'bn'); applySettingsUI(); renderTop(); toast('সংখ্যা এখন বাংলায় দেখাবে'); });
 $('nlEn').addEventListener('click', function(){ putSet('aq_numlang', 'en'); applySettingsUI(); renderTop(); toast('সংখ্যা এখন ইংরেজিতে দেখাবে'); });
 $('brRange').addEventListener('input', function(){ putSet('aq_bright', String(this.value)); $('brVal').textContent = bn(this.value) + '%'; applyBright(); });
@@ -685,11 +679,23 @@ function openReader(p){
   renderPage();
   armSentinel();
 }
-function renderPage(){
+function renderPage(anim){
   try { localStorage.setItem('aq_last_page', String(cur)); } catch (e) {}
   var img = $('pageImg');
   img.onerror = function(){ toast('পৃষ্ঠাটি লোড হয়নি'); };
   img.src = pageUrl(cur);
+  /* Page-turn animation: the new page slides in following the swipe
+     direction (next page enters from the left on a rightward swipe,
+     previous page from the right on a leftward swipe); plain jumps
+     (index, Go To Page, bookmarks) get a soft fade instead. */
+  var off = anim === 'next' ? -72 : (anim === 'prev' ? 72 : 0);
+  img.style.transition = 'none';
+  img.style.transform = 'translateX(' + off + 'px)';
+  img.style.opacity = anim ? '0.3' : '0.45';
+  void img.offsetWidth;
+  img.style.transition = 'transform .3s ease, opacity .3s ease';
+  img.style.transform = 'translateX(0px)';
+  img.style.opacity = '1';
   var pa = paraOf(cur), su = surahOf(cur);
   $('rTitle').textContent = 'সূরা ' + SURA_BN[su - 1];
   $('rSub').textContent = 'পারা ' + bn(pa) + ' — ' + HIFZ_PARA[pa - 1][0] + ' • পৃষ্ঠা ' + bn(cur);
@@ -735,30 +741,25 @@ $('bmBtn').addEventListener('click', function(){
   var lastTouch = 0, mouseActive = false;
   function turn(dx, dy){
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4){
-      if (dx > 0 && cur < TOTAL){ cur++; renderPage(); }
-      else if (dx < 0 && cur > 1){ cur--; renderPage(); }
+      if (dx > 0 && cur < TOTAL){ cur++; renderPage('next'); }
+      else if (dx < 0 && cur > 1){ cur--; renderPage('prev'); }
     }
   }
-  function release(dx, dy, dt, x){
-    /* A quick tap (almost no movement) toggles the overlay bars;
+  function release(dx, dy, dt){
+    /* A quick tap (almost no movement) ONLY toggles the overlay bars;
        anything bigger is treated as a swipe for page turning. */
     if (Math.abs(dx) < 14 && Math.abs(dy) < 14 && dt < 600){
-      if (getTapTurn()){
-        var w = stage.clientWidth || window.innerWidth;
-        if (x < w * 0.35){ if (cur > 1){ cur--; renderPage(); } return; }
-        if (x > w * 0.65){ if (cur < TOTAL){ cur++; renderPage(); } return; }
-      }
       toggleBars(); return;
     }
     turn(dx, dy);
   }
   stage.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
-  stage.addEventListener('touchend', function(e){ lastTouch = Date.now(); var t = e.changedTouches[0]; release(t.clientX - sx, t.clientY - sy, Date.now() - st, t.clientX); }, { passive: true });
+  stage.addEventListener('touchend', function(e){ lastTouch = Date.now(); var t = e.changedTouches[0]; release(t.clientX - sx, t.clientY - sy, Date.now() - st); }, { passive: true });
   /* After a touch, Android also fires synthetic mouse events for the
      same tap — without this guard every tap toggled the bars TWICE
      (on, then instantly off), so they never seemed to come back. */
   stage.addEventListener('mousedown', function(e){ if (Date.now() - lastTouch < 800) return; mouseActive = true; sx = e.clientX; sy = e.clientY; st = Date.now(); });
-  stage.addEventListener('mouseup', function(e){ if (Date.now() - lastTouch < 800 || !mouseActive) return; mouseActive = false; release(e.clientX - sx, e.clientY - sy, Date.now() - st, e.clientX); });
+  stage.addEventListener('mouseup', function(e){ if (Date.now() - lastTouch < 800 || !mouseActive) return; mouseActive = false; release(e.clientX - sx, e.clientY - sy, Date.now() - st); });
 })();
 </script>
 </body>
