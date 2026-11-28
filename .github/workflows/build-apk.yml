@@ -80,13 +80,13 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
-      - name: Publish release v1.0
+      - name: Publish release v1.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk Al-Quran.apk
           ls -la Al-Quran.apk
-          if ! gh release view v1.0 > /dev/null 2>&1; then
-            gh release create v1.0 --title "আল কোরআন v1.0" --notes "আল কোরআন — হাফেজি কোরআন শরীফ (১৫ লাইন, ৬১০ পৃষ্ঠা)। সম্পূর্ণ অফলাইন: সব পৃষ্ঠা অ্যাপের ভেতরেই আছে। সূরা ইনডেক্স, পারা ইনডেক্স, পৃষ্ঠায় যান, বুকমার্ক ও সেটিংস।"
+          if ! gh release view v1.1 > /dev/null 2>&1; then
+            gh release create v1.1 --title "আল কোরআন v1.1" --notes "আল কোরআন — হাফেজি কোরআন শরীফ (১৫ লাইন, ৬১০ পৃষ্ঠা)। সম্পূর্ণ অফলাইন: সব পৃষ্ঠা অ্যাপের ভেতরেই আছে। সূরা ইনডেক্স, পারা ইনডেক্স, পৃষ্ঠায় যান, বুকমার্ক ও সেটিংস। v1.1-এ নতুন: আইকন জুম-আউট করে পুরোটা দেখা যায় মতো করা হয়েছে; সোয়াইপের দিক উল্টে দেওয়া হয়েছে — ডান দিকে সোয়াইপে পরের পৃষ্ঠা (ছাপা মুসহাফের মতো); ফোনের ব্যাক বোতামে এখন অ্যাপ থেকে বেরিয়ে না গিয়ে আগের পর্দায় ফিরে যায়; রিডারে পৃষ্ঠা পুরো স্ক্রিন জুড়ে থাকে, ওপরের বার ট্যাপে ভাসে ও মিলিয়ে যায়।"
           fi
-          gh release upload v1.0 Al-Quran.apk --clobber
+          gh release upload v1.1 Al-Quran.apk --clobber
