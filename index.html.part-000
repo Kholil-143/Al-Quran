@@ -187,14 +187,14 @@ main{max-width:560px; margin:0 auto; padding:16px 14px 40px}
 
 /* ---------- reader (full display) ---------- */
 #view-reader{
-  position:fixed; inset:0; z-index:60; background:#02120d;
+  position:fixed; inset:0; z-index:60; background:#ffffff;
   width:100vw; height:100dvh; overflow:hidden;
 }
 #stage{position:absolute; inset:0; width:100%; height:100%}
 #pageImg{
   position:absolute; inset:0; width:100%; height:100%;
-  object-fit:fill; object-position:center center;
-  display:block; margin:auto; background:#02120d;
+  object-fit:contain; object-position:center center;
+  display:block; margin:auto; background:#ffffff;
   -webkit-user-drag:none; user-select:none;
 }
 .rbar{
@@ -346,7 +346,7 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
     <div class="setcard">
       <img src="assets/icon-512.png" alt="আল কোরআন লোগো">
       <h3>Al Quran</h3>
-      <p>সংস্করণ ১.৬<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
+      <p>সংস্করণ ১.৭<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
       <div class="cbtns one">
         <a class="cbtn" href="https://github.com/Kholil-143/Al-Quran/releases/latest" target="_blank" rel="noopener">⬆️ আপডেট করুন</a>
       </div>
