@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>আল কোরআন — হাফেজি কোরআন শরীফ</title>
+<title>Al Quran — হাফেজি কোরআন শরীফ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -236,7 +236,7 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
 
 <header id="appHeader">
   <img class="logo" src="assets/icon-512.png" alt="আল কোরআন লোগো">
-  <h1>আল কোরআন</h1>
+  <h1>Al Quran</h1>
   <p>হাফেজি কোরআন শরীফ • ১৫ লাইন ছাপা • ৬১০ পৃষ্ঠা</p>
   <div class="orn"><span>✦</span></div>
 </header>
@@ -333,8 +333,11 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
     </div>
     <div class="setcard">
       <img src="assets/icon-512.png" alt="আল কোরআন লোগো">
-      <h3>আল কোরআন</h3>
+      <h3>Al Quran</h3>
       <p>সংস্করণ ১.০<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
+      <div class="cbtns">
+        <a class="cbtn" href="https://github.com/Kholil-143/Al-Quran/releases/latest" target="_blank" rel="noopener">⬆️ আপডেট করুন</a>
+      </div>
     </div>
     <div class="owner">
       <div class="lbl">অ্যাপের মালিক</div>
@@ -368,7 +371,7 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
   </section>
 </main>
 
-<footer id="appFooter">আল কোরআন • হাফেজি কোরআন শরীফ</footer>
+<footer id="appFooter">Al Quran • হাফেজি কোরআন শরীফ</footer>
 
 <!-- READER -->
 <section id="view-reader" class="hidden">
