@@ -1,0 +1,92 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Reassemble split files and restore icons
+        run: |
+          for part0 in assets/*.png.b64.part-0; do
+            [ -e "$part0" ] || continue
+            cat "${part0%.part-0}".part-* > "${part0%.part-0}"
+          done
+          for f in assets/*.png.b64; do
+            base64 --decode "$f" > "${f%.b64}"
+          done
+          ls -la assets/
+
+      - name: Prepare web folder for Capacitor
+        run: |
+          mkdir -p www
+          cat index.html.part-* > www/index.html
+          cp -r assets www/assets
+          rm -f www/assets/*.b64 www/assets/*.part-*
+
+      - name: Bundle all 610 Hafezi Quran pages (fully offline app)
+        run: |
+          curl -sL https://codeload.github.com/Kholil-143/hafezi-quran-pages/tar.gz/refs/heads/main -o /tmp/hafezi.tar.gz
+          tar -xzf /tmp/hafezi.tar.gz -C /tmp
+          mkdir -p www/pages
+          cp /tmp/hafezi-quran-pages-main/pages/page*.jpg www/pages/
+          count=$(ls www/pages/page*.jpg | wc -l)
+          echo "Bundled pages: $count"
+          test "$count" = "610"
+          du -sh www/pages
+
+      - name: Install Capacitor and add Android platform
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Install icon, version and signing
+        run: |
+          bash setup/install.sh
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Al-Quran-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Publish release v1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Al-Quran.apk
+          ls -la Al-Quran.apk
+          if ! gh release view v1.0 > /dev/null 2>&1; then
+            gh release create v1.0 --title "আল কোরআন v1.0" --notes "আল কোরআন — হাফেজি কোরআন শরীফ (১৫ লাইন, ৬১০ পৃষ্ঠা)। সম্পূর্ণ অফলাইন: সব পৃষ্ঠা অ্যাপের ভেতরেই আছে। সূরা ইনডেক্স, পারা ইনডেক্স, পৃষ্ঠায় যান, বুকমার্ক ও সেটিংস।"
+          fi
+          gh release upload v1.0 Al-Quran.apk --clobber
