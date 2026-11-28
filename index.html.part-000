@@ -624,14 +624,15 @@ $('bmBtn').addEventListener('click', function(){
   else { a.push(cur); toast('পৃষ্ঠা ' + bn(cur) + ' বুকমার্ক করা হয়েছে'); }
   setBookmarks(a); syncBmBtn();
 });
-/* Swipe ONLY page turning — the mushaf reads right-to-left:
-   swipe LEFT = next page, swipe RIGHT = previous page. */
+/* Swipe ONLY page turning — like flipping a page of a printed
+   Arabic mushaf, the page turns rightward:
+   swipe RIGHT = next page, swipe LEFT = previous page. */
 (function(){
   var sx = 0, sy = 0, stage = $('stage');
   function turn(dx, dy){
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4){
-      if (dx < 0 && cur < TOTAL){ cur++; renderPage(); }
-      else if (dx > 0 && cur > 1){ cur--; renderPage(); }
+      if (dx > 0 && cur < TOTAL){ cur++; renderPage(); }
+      else if (dx < 0 && cur > 1){ cur--; renderPage(); }
     }
   }
   function release(dx, dy){
