@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>আল কোরআন — হাফেজি কোরআন শরীফ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g950:#03231a; --g900:#06392b; --g800:#0b4a37; --g700:#0f5c44;
+  --gold:#c9a227; --gold2:#e7c65a; --goldsoft:rgba(201,162,39,.14);
+  --cream:#f7f1dc; --ink:#10231c; --mut:#5c6f66;
+  --card:#ffffff; --line:#e4ddc8; --bg:#f4efe0;
+  --shadow:0 10px 30px rgba(3,35,26,.16);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0}
+body{
+  font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); min-height:100dvh;
+}
+.hidden{display:none !important}
+button{font-family:inherit; cursor:pointer}
+input{font-family:inherit}
+
+/* ---------- header ---------- */
+header{
+  background:linear-gradient(160deg,var(--g800) 0%,var(--g900) 55%,var(--g950) 100%);
+  color:var(--cream); text-align:center; padding:26px 16px 20px;
+  border-bottom:3px solid var(--gold); position:relative; overflow:hidden;
+}
+header::before{
+  content:""; position:absolute; inset:0; opacity:.10;
+  background:
+    radial-gradient(circle at 15% 20%, var(--gold2) 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 20%, var(--gold2) 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 130%, var(--gold2) 0 90px, transparent 91px);
+}
+header img.logo{
+  width:104px; height:104px; border-radius:24px; position:relative;
+  border:2px solid var(--gold); box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+header h1{
+  margin:10px 0 2px; font-size:32px; font-weight:800; position:relative;
+  background:linear-gradient(90deg,#f3d97a,#c9a227,#f3d97a);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+header p{margin:0; font-size:14.5px; color:#e9e2c8; position:relative; letter-spacing:.2px}
+.orn{display:flex; align-items:center; gap:10px; max-width:340px; margin:12px auto 0; position:relative}
+.orn::before,.orn::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.orn span{color:var(--gold2); font-size:13px}
+
+main{max-width:560px; margin:0 auto; padding:16px 14px 40px}
+
+/* ---------- resume strip ---------- */
+.resume{
+  display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+  background:linear-gradient(120deg,var(--g800),var(--g900)); color:var(--cream);
+  border:1px solid var(--gold); border-radius:16px; padding:13px 16px; margin:2px 0 14px;
+  box-shadow:var(--shadow); font-size:15.5px; font-weight:600;
+}
+.resume small{display:block; font-weight:500; color:#d9d2ae; font-size:12.5px; margin-top:1px}
+.resume .go{margin-left:auto; color:var(--gold2); font-size:20px}
+
+/* ---------- home options ---------- */
+.opt{
+  display:flex; align-items:center; gap:14px; width:100%; text-align:left;
+  background:var(--card); border:1px solid var(--line); border-radius:18px;
+  padding:16px; margin:0 0 12px; box-shadow:0 4px 16px rgba(3,35,26,.07);
+  transition:transform .08s ease, box-shadow .15s ease;
+}
+.opt:active{transform:scale(.985)}
+.opt .ic{
+  flex:0 0 auto; width:52px; height:52px; border-radius:50%;
+  background:radial-gradient(circle at 32% 28%, #14604a, var(--g900));
+  border:2px solid var(--gold); display:flex; align-items:center; justify-content:center;
+}
+.opt .ic svg{width:26px; height:26px; stroke:var(--gold2); fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.opt b{font-size:18.5px; font-weight:700; color:var(--g950); display:block}
+.opt small{font-size:13px; color:var(--mut)}
+.opt .chev{margin-left:auto; color:var(--gold); font-size:22px; font-weight:700}
+
+/* ---------- sub-page top bar ---------- */
+.topbar{
+  display:flex; align-items:center; gap:10px; margin:2px 0 14px;
+}
+.topbar .back{
+  width:42px; height:42px; border-radius:12px; border:1px solid var(--line);
+  background:var(--card); color:var(--g900); font-size:21px; font-weight:700;
+  box-shadow:0 3px 10px rgba(3,35,26,.08);
+}
+.topbar h2{margin:0; font-size:20px; font-weight:800; color:var(--g950)}
+.topbar p{margin:0; font-size:12.5px; color:var(--mut)}
+
+/* ---------- list rows (surah / para) ---------- */
+.sitem{
+  display:flex; align-items:center; gap:13px; width:100%; text-align:left;
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:12px 14px; margin:0 0 9px; box-shadow:0 3px 12px rgba(3,35,26,.05);
+}
+.sitem:active{transform:scale(.99)}
+.sitem .no{
+  flex:0 0 auto; width:44px; height:44px; position:relative;
+  display:flex; align-items:center; justify-content:center;
+}
+.sitem .no::before{
+  content:""; position:absolute; inset:0; border:2px solid var(--gold); border-radius:12px;
+  transform:rotate(45deg); background:var(--goldsoft);
+}
+.sitem .no i{font-style:normal; font-weight:800; font-size:15.5px; color:var(--g900); position:relative}
+.sitem .tt{flex:1; min-width:0}
+.sitem .tt b{font-size:16.5px; font-weight:700; color:var(--ink); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sitem .tt b .arn{font-family:'Amiri',serif; font-weight:700; color:var(--g800)}
+.sitem .tt span{font-size:12.8px; color:var(--mut)}
+.sitem .pg{flex:0 0 auto; text-align:center; min-width:52px}
+.sitem .pg b{display:block; font-size:19px; font-weight:800; color:var(--g900); line-height:1.05}
+.sitem .pg span{font-size:10.5px; color:var(--gold); font-weight:700; letter-spacing:.3px}
+
+/* ---------- go-to-page ---------- */
+.gotocard{
+  background:var(--card); border:1px solid var(--line); border-radius:20px;
+  padding:22px 18px; box-shadow:var(--shadow);
+}
+.gotocard label{display:block; font-size:15px; font-weight:700; color:var(--g950); margin:0 0 7px}
+.gotocard input{
+  width:100%; font-size:19px; font-weight:600; padding:13px 14px; margin:0 0 18px;
+  border:1.6px solid var(--line); border-radius:13px; background:#fbf8ee; color:var(--ink); outline:none;
+}
+.gotocard input:focus{border-color:var(--gold); background:#fff}
+.gobtn{
+  width:100%; border:none; border-radius:14px; padding:15px; font-size:18.5px; font-weight:800;
+  color:#231a04; background:linear-gradient(120deg,var(--gold2),var(--gold));
+  box-shadow:0 8px 20px rgba(201,162,39,.35);
+}
+.gobtn:active{transform:scale(.99)}
+.err{display:none; margin:0 0 14px; padding:11px 13px; border-radius:11px; background:#fdecec; border:1px solid #f2b8b8; color:#8c1d1d; font-size:14px; font-weight:600}
+.hint{font-size:13px; color:var(--mut); line-height:1.65; margin:14px 2px 0}
+
+/* ---------- bookmarks ---------- */
+.bmitem{
+  display:flex; align-items:center; gap:12px; background:var(--card);
+  border:1px solid var(--line); border-radius:16px; padding:13px 14px; margin:0 0 9px;
+  box-shadow:0 3px 12px rgba(3,35,26,.05); width:100%; text-align:left;
+}
+.bmitem .tt{flex:1}
+.bmitem .tt b{font-size:16.5px; color:var(--g950)}
+.bmitem .tt span{display:block; font-size:12.8px; color:var(--mut)}
+.bmitem .del{
+  flex:0 0 auto; border:1px solid #eec9c9; background:#fdf1f1; color:#a02c2c;
+  border-radius:10px; padding:8px 12px; font-size:13.5px; font-weight:700;
+}
+.empty{
+  text-align:center; color:var(--mut); font-size:15px; padding:38px 18px;
+  background:var(--card); border:1px dashed var(--line); border-radius:16px; line-height:1.7;
+}
+
+/* ---------- settings ---------- */
+.setcard{
+  background:var(--card); border:1px solid var(--line); border-radius:20px;
+  padding:22px 18px; box-shadow:var(--shadow); text-align:center; margin-bottom:14px;
+}
+.setcard img{width:84px; height:84px; border-radius:20px; border:2px solid var(--gold)}
+.setcard h3{margin:10px 0 2px; font-size:21px; color:var(--g950)}
+.setcard p{margin:0; font-size:13.5px; color:var(--mut); line-height:1.7}
+.owner{
+  background:linear-gradient(160deg,var(--g800),var(--g950)); border:1px solid var(--gold);
+  border-radius:20px; padding:22px 18px; text-align:center; box-shadow:var(--shadow);
+}
+.owner .lbl{font-size:12.5px; color:#cfc68f; letter-spacing:.6px; font-weight:700}
+.owner .name{
+  font-size:24px; font-weight:800; margin:6px 0 4px;
+  background:linear-gradient(90deg,#f3d97a,#c9a227,#f3d97a);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.owner .sub{font-size:13px; color:#e9e2c8; margin:0 0 16px}
+.cbtns{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.cbtn{
+  display:flex; align-items:center; justify-content:center; gap:7px; text-decoration:none;
+  padding:12px 8px; border-radius:999px; font-size:14.5px; font-weight:700;
+  color:#231a04; background:linear-gradient(120deg,var(--gold2),var(--gold));
+}
+.cbtn.ghost{background:transparent; color:var(--gold2); border:1.6px solid var(--gold)}
+
+/* ---------- reader (full display) ---------- */
+#view-reader{
+  position:fixed; inset:0; z-index:60; background:#02120d;
+  width:100vw; height:100dvh; overflow:hidden;
+}
+#stage{position:absolute; inset:0; width:100%; height:100%}
+#pageImg{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:contain; object-position:center center;
+  display:block; margin:auto; background:#02120d;
+  -webkit-user-drag:none; user-select:none;
+}
+.rbar{
+  position:absolute; left:0; right:0; z-index:3; color:var(--cream);
+  background:linear-gradient(180deg,rgba(2,18,13,.88),rgba(2,18,13,.55) 70%,transparent);
+  padding:calc(10px + env(safe-area-inset-top)) 12px 18px;
+  display:flex; align-items:center; gap:10px;
+}
+.rbar.bottom{
+  top:auto; bottom:0; flex-direction:column; align-items:stretch; gap:7px;
+  background:linear-gradient(0deg,rgba(2,18,13,.88),rgba(2,18,13,.55) 70%,transparent);
+  padding:18px 14px calc(10px + env(safe-area-inset-bottom));
+}
+.rbar .back{
+  width:40px; height:40px; border-radius:50%; border:1.6px solid var(--gold);
+  background:rgba(6,57,43,.65); color:var(--gold2); font-size:19px; font-weight:700; flex:0 0 auto;
+}
+.rbar .ttl{flex:1; min-width:0}
+.rbar .ttl b{display:block; font-size:15.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rbar .ttl span{font-size:12px; color:#d9d2ae}
+.rbar .bm{
+  flex:0 0 auto; border:1.6px solid var(--gold); border-radius:999px; padding:9px 14px;
+  background:rgba(6,57,43,.65); color:var(--gold2); font-size:13.5px; font-weight:700;
+}
+.rbar .bm.on{background:linear-gradient(120deg,var(--gold2),var(--gold)); color:#231a04}
+.pgline{display:flex; justify-content:space-between; font-size:13px; font-weight:600}
+.pgline b{color:var(--gold2)}
+.track{height:5px; border-radius:99px; background:rgba(247,241,220,.22); overflow:hidden}
+.track i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--gold2)); border-radius:99px; transition:width .25s ease}
+#toast{
+  position:fixed; left:50%; bottom:96px; transform:translateX(-50%) translateY(20px);
+  background:var(--g950); color:var(--cream); border:1px solid var(--gold);
+  padding:11px 18px; border-radius:999px; font-size:14px; font-weight:600;
+  opacity:0; pointer-events:none; transition:.25s ease; z-index:99; max-width:88vw; text-align:center;
+}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
+</style>
+</head>
+<body>
+
+<header id="appHeader">
+  <img class="logo" src="assets/icon-512.png" alt="আল কোরআন লোগো">
+  <h1>আল কোরআন</h1>
+  <p>হাফেজি কোরআন শরীফ • ১৫ লাইন ছাপা • ৬১০ পৃষ্ঠা</p>
+  <div class="orn"><span>✦</span></div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="view-home">
+    <button class="resume hidden" id="resumeStrip">
+      <span>📖<small></small></span>
+      <span style="flex:1">শেষ পড়া চালিয়ে যান<small id="resumeTxt"></small></span>
+      <span class="go">›</span>
+    </button>
+    <button class="opt" data-go="surah">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M8 7h8M8 10.5h5"/></svg></span>
+      <span><b>সূরা ইনডেক্স</b><small>১১৪টি সূরার তালিকা — সূরা ধরে পড়ুন</small></span>
+      <span class="chev">›</span>
+    </button>
+    <button class="opt" data-go="para">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14M5 9h14M5 14h14M5 19h9"/></svg></span>
+      <span><b>পারা ইনডেক্স</b><small>৩০ পারার তালিকা — পারা ধরে পড়ুন</small></span>
+      <span class="chev">›</span>
+    </button>
+    <button class="opt" data-go="goto">
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+      <span><b>পৃষ্ঠায় যান</b><small>পারা ও পৃষ্ঠা নম্বর দিয়ে সরাসরি যান</small></span>
+      <span class="chev">›</span>
+    </button>
+    <button class="opt" data-go="bookmarks">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/></svg></span>
+      <span><b>বুকমার্ক</b><small>সংরক্ষণ করা পৃষ্ঠাগুলো</small></span>
+      <span class="chev">›</span>
+    </button>
+    <button class="opt" data-go="settings">
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>
+      <span><b>সেটিংস</b><small>অ্যাপ সম্পর্কে ও যোগাযোগ</small></span>
+      <span class="chev">›</span>
+    </button>
+    <button class="opt" data-go="contact">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+      <span><b>যোগাযোগ</b><small>হাফেজ খলিলুর রহমান — কল, ইমেইল, টেলিগ্রাম, ফেসবুক</small></span>
+      <span class="chev">›</span>
+    </button>
+  </section>
+
+  <!-- SURAH INDEX -->
+  <section id="view-surah" class="hidden">
+    <div class="topbar">
+      <button class="back" data-back>‹</button>
+      <div><h2>সূরা ইনডেক্স</h2><p>যেকোনো সূরায় চাপ দিলেই তার প্রথম পৃষ্ঠা খুলবে</p></div>
+    </div>
+    <div id="surahList"></div>
+  </section>
+
+  <!-- PARA INDEX -->
+  <section id="view-para" class="hidden">
+    <div class="topbar">
+      <button class="back" data-back>‹</button>
+      <div><h2>পারা ইনডেক্স</h2><p>যেকোনো পারায় চাপ দিলেই তার প্রথম পৃষ্ঠা খুলবে</p></div>
+    </div>
+    <div id="paraList"></div>
+  </section>
+
+  <!-- GO TO PAGE -->
+  <section id="view-goto" class="hidden">
+    <div class="topbar">
+      <button class="back" data-back>‹</button>
+      <div><h2>পৃষ্ঠায় যান</h2><p>পারা নম্বর ও সেই পারার ভেতরের পৃষ্ঠা নম্বর দিন</p></div>
+    </div>
+    <div class="gotocard">
+      <div class="err" id="gotoErr"></div>
+      <label for="inPara">পারা নম্বর (১ – ৩০)</label>
+      <input id="inPara" type="text" inputmode="numeric" placeholder="যেমন: ৫" autocomplete="off">
+      <label for="inPage">পৃষ্ঠা নম্বর (ওই পারার মধ্যে)</label>
+      <input id="inPage" type="text" inputmode="numeric" placeholder="যেমন: ৩" autocomplete="off">
+      <button class="gobtn" id="gotoBtn">যান</button>
+      <p class="hint">প্রতিটি পারায় প্রায় ২০টি করে পৃষ্ঠা থাকে (শেষ পারায় ২৫টি)। পৃষ্ঠা নম্বরটি ওই পারার ভেতরের ক্রমিক নম্বর — যেমন ৫ নম্বর পারার ৩ নম্বর পৃষ্ঠায় যেতে উপরে ৫ ও ৩ লিখুন। বাংলা বা ইংরেজি — যেকোনো সংখ্যায় লিখতে পারবেন।</p>
+    </div>
+  </section>
+
+  <!-- BOOKMARKS -->
+  <section id="view-bookmarks" class="hidden">
+    <div class="topbar">
+      <button class="back" data-back>‹</button>
+      <div><h2>বুকমার্ক</h2><p>পড়ার সময় যেকোনো পৃষ্ঠা বুকমার্ক করে রাখুন</p></div>
+    </div>
+    <div id="bmList"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" class="hidden">
+    <div class="topbar">
+      <button class="back" data-back>‹</button>
+      <div><h2>সেটিংস</h2><p>অ্যাপ সম্পর্কে</p></div>
+    </div>
+    <div class="setcard">
+      <img src="assets/icon-512.png" alt="আল কোরআন লোগো">
+      <h3>আল কোরআন</h3>
+      <p>সংস্করণ ১.০<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
+    </div>
+    <div class="owner">
+      <div class="lbl">অ্যাপের মালিক</div>
+      <div class="name">হাফেজ খলিলুর রহমান</div>
+      <p class="sub">যেকোনো প্রয়োজনে যোগাযোগ করুন</p>
+      <div class="cbtns">
+        <a class="cbtn" href="tel:+8801910664497">📞 কল করুন</a>
+        <a class="cbtn" href="mailto:mdkholil500a@gmail.com">✉️ ইমেইল করুন</a>
+        <a class="cbtn ghost" href="https://t.me/Kholil1430" target="_blank" rel="noopener">✈️ টেলিগ্রাম</a>
+        <a class="cbtn ghost" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener">ফেসবুক</a>
+      </div>
+    </div>
+  </section>
+  <!-- CONTACT -->
+  <section id="view-contact" class="hidden">
+    <div class="topbar">
+      <button class="back" data-back>‹</button>
+      <div><h2>যোগাযোগ</h2><p>অ্যাপের মালিকের সঙ্গে যোগাযোগ করুন</p></div>
+    </div>
+    <div class="owner">
+      <div class="lbl">অ্যাপের মালিক</div>
+      <div class="name">হাফেজ খলিলুর রহমান</div>
+      <p class="sub">যেকোনো প্রয়োজনে যোগাযোগ করুন</p>
+      <div class="cbtns">
+        <a class="cbtn" href="tel:+8801910664497">📞 কল করুন</a>
+        <a class="cbtn" href="mailto:mdkholil500a@gmail.com">✉️ ইমেইল করুন</a>
+        <a class="cbtn ghost" href="https://t.me/Kholil1430" target="_blank" rel="noopener">✈️ টেলিগ্রাম</a>
+        <a class="cbtn ghost" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener">ফেসবুক</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="appFooter">আল কোরআন • হাফেজি কোরআন শরীফ</footer>
+
+<!-- READER -->
+<section id="view-reader" class="hidden">
+  <div id="stage"><img id="pageImg" alt="কোরআন শরীফের পৃষ্ঠা"></div>
+  <div class="rbar">
+    <button class="back" id="readerBack">‹</button>
+    <div class="ttl"><b id="rTitle">পৃষ্ঠা ১</b><span id="rSub"></span></div>
+    <button class="bm" id="bmBtn">বুকমার্ক</button>
+  </div>
+  <div class="rbar bottom">
+    <div class="pgline"><span id="rLeft">পারা ১</span><b id="rMid">পৃষ্ঠা ১ / ৬১০</b><span id="rRight">সূরা আল-ফাতিহা</span></div>
+    <div class="track"><i id="rProg" style="width:0%"></i></div>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script>
+/* ===== Hafezi mushaf data — reused verbatim from Muslim Path v2.11 hifz viewer ===== */
+var PAGE_DIR = 'pages/';
+var TOTAL = 610;
+var HIFZ_PARA = [["আলিফ লাম মীম","آلم",1],["সায়াকূল","سَيَقُولُ",22],["তিলকার রুসূল","تِلْكَ ٱلْرُّسُلُ",42],["লান তানালু","لَنْ تَنَالُوْ الْبِرَّ",62],["ওয়াল মুহসানাত","وَٱلْمُحْصَنَاتُ",82],["লা ইউহিব্বুল্লাহ","لَا يُحِبُّ ٱللهُ",102],["ওয়া ইযা সামিউ","وَإِذَا سَمِعُوا",122],["ওয়া লাও আন্নানা","وَلَوْ أَنَّنَا",142],["ক্বালাল মালা","قَالَ ٱلْمَلَأُ",162],["ওয়ালামু","وَٱعْلَمُواْ",182],["ইয়াতাযিরু","يَعْتَذِرُونَ",202],["ওয়া মা মিন দাব্বাহ","وَمَا مِنْ دَآبَّةٍ",222],["ওয়া মা উবাররিউ","وَمَا أُبَرِّئُ",242],["রুবামা","رُبَمَا",262],["সুবহানাল্লাযী","سُبْحَانَ ٱلَّذِى",282],["ক্বালালাম","قَالَ أَلَمْ",302],["ইকতারাবা","ٱقْتَرَبَ لِلْنَّاسِ",322],["ক্বাদ আফলাহা","قَدْ أَفْلَحَ",342],["ওয়া ক্বালাল্লাযীনা","وَقَالَ ٱلَّذِينَ",362],["আম্মান খালাকা","أَمَّنْ خَلَقَ",382],["উতলু মা উহিয়া","أُتْلُ مَاأُوْحِیَ",402],["ওয়া মান ইয়াকনুত","وَمَنْ يَّقْنُتْ",422],["ওয়া মা লিয়া","وَمَآ لي",442],["ফামান আযলাম","فَمَنْ أَظْلَمُ",462],["ইলাইহি ইউরাদ্দু","إِلَيْهِ يُرَدُّ",482],["হা-মীম","حم",502],["ক্বালা ফামা খাতবুকুম","قَالَ فَمَا خَطْبُكُم",522],["ক্বাদ সামিউল্লাহ","قَدْ سَمِعَ ٱللهُ",542],["তাবারাকাল্লাযী","تَبَارَكَ ٱلَّذِى",562],["আম্মা ইয়াতাসাআলূন","عَمَّ",586]];
+var HIFZ_SURAH_PAGE = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,261,267,282,293,305,312,322,331,342,350,359,366,376,385,396,404,411,415,418,428,434,440,445,452,458,467,477,483,489,495,498,502,506,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,567,569,571,573,576,578,580,582,584,586,587,589,590,591,592,594,595,596,597,597,598,600,600,601,602,602,603,604,604,604,605,605,606,606,607,607,607,608,608,608,608,609,609,609,610,610];
+var HIFZ_SURAH_AR = ["ٱلْفَاتِحَة","ٱلْبَقَرَة","آلِ عِمْرَان","ٱلنِّسَاء","ٱلْمَائِدَة","ٱلْأَنْعَام","ٱلْأَعْرَاف","ٱلْأَنْفَال","ٱلتَّوْبَة","يُونُس","هُود","يُوسُف","ٱلرَّعْد","إِبْرَاهِيم","ٱلْحِجْر","ٱلنَّحْل","ٱلْإِسْرَاء","ٱلْكَهْف","مَرْيَم","طه","ٱلْأَنْبِيَاء","ٱلْحَجّ","ٱلْمُؤْمِنُون","ٱلنُّور","ٱلْفُرْقَان","ٱلشُّعَرَاء","ٱلنَّمْل","ٱلْقَصَص","ٱلْعَنْكَبُوت","ٱلرُّوم","لُقْمَان","ٱلسَّجْدَة","ٱلْأَحْزَاب","سَبَأ","فَاطِر","يس","ٱلصَّافَّات","ص","ٱلزُّمَر","غَافِر","فُصِّلَت","ٱلشُّورىٰ","ٱلْزُّخْرُف","ٱلدُّخَان","ٱلْجَاثِيَة","ٱلْأَحْقَاف","مُحَمَّد","ٱلْفَتْح","ٱلْحُجُرَات","ق","ٱلذَّارِيَات","ٱلطُّور","ٱلنَّجْم","ٱلْقَمَر","ٱلرَّحْمَٰن","ٱلْوَاقِعَة","ٱلْحَدِيد","ٱلْمُجَادِلَة","ٱلْحَشْر","ٱلْمُمْتَحَنَة","ٱلصَّفّ","ٱلْجُمُعَة","ٱلْمُنَافِقُون","ٱلتَّغَابُن","ٱلطَّلَاق","ٱلتَّحْرِيم","ٱلْمُلْك","ٱلْقَلَم","ٱلْحَاقَّة","ٱلْمَعَارِج","نُوح","ٱلْجِنّ","ٱلْمُزَّمِّل","ٱلْمُدَّثِّر","ٱلْقِيَامَة","ٱلْإِنْسَان","المرسلات","ٱلنَّبَأ","ٱلنَّازِعَات","عَبَسَ","ٱلتَّكْوِير","ٱلْإِنْفِطَار","ٱلْمُطَفِّفِين","ٱلْإِنْشِقَاق","ٱلْبُرُوج","ٱلطَّارِق","ٱلْأَعْلَىٰ","ٱلْغَاشِيَة","ٱلْفَجْر","ٱلْبَلَد","ٱلشَّمْس","ٱللَّيْل","ٱلضُّحَىٰ","ٱلشَّرْح","ٱلتِّين","ٱلْعَلَق","ٱلْقَدْر","ٱلْبَيِّنَة","ٱلزَّلْزَلَة","ٱلْعَادِيَات","ٱلْقَارِعَة","ٱلتَّكَاثُر","ٱلْعَصْر","ٱلْهُمَزَة","ٱلْفِيل","قُرَيْش","ٱلْمَاعُون","ٱلْكَوْثَر","ٱلْكَافِرُون","ٱلنَّصْر","ٱلْمَسَد","ٱلْإِخْلَاص","ٱلْفَلَق","ٱلنَّاس"];
+var SURA_BN = ['আল-ফাতিহা','আল-বাকারা','আলে-ইমরান','আন-নিসা','আল-মায়িদা','আল-আনআম','আল-আরাফ','আল-আনফাল','আত-তাওবা','ইউনুস','হুদ','ইউসুফ','আর-রাদ','ইবরাহিম','আল-হিজর','আন-নাহল','আল-ইসরা','আল-কাহফ','মারইয়াম','ত্ব-হা','আল-আম্বিয়া','আল-হাজ্জ','আল-মুমিনুন','আন-নূর','আল-ফুরকান','আশ-শুআরা','আন-নামল','আল-কাসাস','আল-আনকাবুত','আর-রূম','লুকমান','আস-সাজদা','আল-আহযাব','সাবা','ফাতির','ইয়াসিন','আস-সাফফাত','সোয়াদ','আয-যুমার','গাফির','ফুসসিলাত','আশ-শূরা','আয-যুখরুফ','আদ-দুখান','আল-জাসিয়া','আল-আহকাফ','মুহাম্মদ','আল-ফাতহ','আল-হুজুরাত','ক্বাফ','আয-যারিয়াত','আত-তূর','আন-নাজম','আল-কামার','আর-রাহমান','আল-ওয়াকিয়া','আল-হাদিদ','আল-মুজাদালা','আল-হাশর','আল-মুমতাহিনা','আস-সাফ','আল-জুমুআ','আল-মুনাফিকুন','আত-তাগাবুন','আত-তালাক','আত-তাহরিম','আল-মুলক','আল-কলম','আল-হাক্কা','আল-মাআরিজ','নূহ','আল-জিন','আল-মুজ্জাম্মিল','আল-মুদ্দাসসির','আল-কিয়ামা','আল-ইনসান','আল-মুরসালাত','আন-নাবা','আন-নাযিআত','আবাসা','আত-তাকভীর','আল-ইনফিতার','আল-মুতাফফিফিন','আল-ইনশিকাক','আল-বুরুজ','আত-তারিক','আল-আলা','আল-গাশিয়া','আল-ফাজর','আল-বালাদ','আশ-শামস','আল-লাইল','আদ-দুহা','আশ-শারহ','আত-তীন','আল-আলাক','আল-কদর','আল-বাইয়্যিনা','আয-যালযালা','আল-আদিয়াত','আল-কারিয়া','আত-তাকাসুর','আল-আসর','আল-হুমাযা','আল-ফীল','কুরাইশ','আল-মাউন','আল-কাউসার','আল-কাফিরুন','আন-নাসর','আল-মাসাদ','আল-ইখলাস','আল-ফালাক','আন-নাস'];
+var SURAH_CNT = [7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6];
+var SURAH_REV = ["Makki", "Madani", "Madani", "Madani", "Madani", "Makki", "Makki", "Madani", "Madani", "Makki", "Makki", "Makki", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Makki", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Madani", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Makki", "Madani", "Madani", "Madani", "Madani", "Madani", "Madani", "Madani", "Madani", "Madani", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Madani", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Makki", "Madani", "Makki", "Makki", "Makki", "Makki"];
+
+function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }); }
+function toEn(v){ return String(v).replace(/[০-৯]/g, function(d){ return '০১২৩৪৫৬৭৮৯'.indexOf(d); }); }
+function $(id){ return document.getElementById(id); }
+
+var VIEWS = ['home','surah','para','goto','bookmarks','settings','contact'];
+function show(name){
+  VIEWS.forEach(function(v){ $('view-' + v).classList.toggle('hidden', v !== name); });
+  $('view-reader').classList.add('hidden');
+  document.body.style.overflow = '';
+  window.scrollTo({ top: 0 });
+  if (name === 'bookmarks') buildBookmarks();
+  if (name === 'home') buildResume();
+}
+document.querySelectorAll('[data-go]').forEach(function(b){
+  b.addEventListener('click', function(){ show(b.getAttribute('data-go')); });
+});
+document.querySelectorAll('[data-back]').forEach(function(b){
+  b.addEventListener('click', function(){ show('home'); });
+});
+
+/* ===== lists ===== */
+function paraStart(p){ return HIFZ_PARA[p - 1][2]; }
+function paraCount(p){
+  var end = (p < 30) ? HIFZ_PARA[p][2] - 1 : TOTAL;
+  return end - HIFZ_PARA[p - 1][2] + 1;
+}
+function paraOf(pg){ var n = 1; for (var i = 0; i < 30; i++) if (pg >= HIFZ_PARA[i][2]) n = i + 1; return n; }
+function surahOf(pg){ var n = 1; for (var i = 0; i < 114; i++) if (pg >= HIFZ_SURAH_PAGE[i]) n = i + 1; return n; }
+
+function buildSurahList(){
+  var h = '';
+  for (var i = 0; i < 114; i++){
+    h += '<button class="sitem" data-page="' + HIFZ_SURAH_PAGE[i] + '">' +
+      '<span class="no"><i>' + bn(i + 1) + '</i></span>' +
+      '<span class="tt"><b>' + SURA_BN[i] + ' <span class="arn">(' + HIFZ_SURAH_AR[i] + ')</span></b>' +
+      '<span>' + (SURAH_REV[i] === 'Makki' ? 'মক্কা' : 'মদিনা') + ' : ' + bn(SURAH_CNT[i]) + ' আয়াত</span></span>' +
+      '<span class="pg"><b>' + bn(HIFZ_SURAH_PAGE[i]) + '</b><span>পৃষ্ঠা</span></span></button>';
+  }
+  $('surahList').innerHTML = h;
+}
+function buildParaList(){
+  var h = '';
+  for (var i = 0; i < 30; i++){
+    h += '<button class="sitem" data-page="' + HIFZ_PARA[i][2] + '">' +
+      '<span class="no"><i>' + bn(i + 1) + '</i></span>' +
+      '<span class="tt"><b>' + HIFZ_PARA[i][0] + ' <span class="arn">(' + HIFZ_PARA[i][1] + ')</span></b>' +
+      '<span>মোট ' + bn(paraCount(i + 1)) + ' পৃষ্ঠা</span></span>' +
+      '<span class="pg"><b>' + bn(HIFZ_PARA[i][2]) + '</b><span>পৃষ্ঠা</span></span></button>';
+  }
+  $('paraList').innerHTML = h;
+}
+buildSurahList(); buildParaList();
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-page]');
+  if (b) openReader(+b.getAttribute('data-page'));
+});
+
+/* ===== go to page ===== */
+$('gotoBtn').addEventListener('click', function(){
+  var para = parseInt(toEn($('inPara').value).replace(/[^0-9]/g, ''), 10);
+  var page = parseInt(toEn($('inPage').value).replace(/[^0-9]/g, ''), 10);
+  var err = $('gotoErr');
+  function fail(msg){ err.textContent = msg; err.style.display = 'block'; }
+  err.style.display = 'none';
+  if (!para || para < 1 || para > 30){ fail('সঠিক পারা নম্বর দিন — ১ থেকে ৩০-এর মধ্যে।'); return; }
+  var cnt = paraCount(para);
+  if (!page || page < 1 || page > cnt){
+    fail('পারা ' + bn(para) + '-এ মোট ' + bn(cnt) + 'টি পৃষ্ঠা আছে — ১ থেকে ' + bn(cnt) + '-এর মধ্যে পৃষ্ঠা নম্বর দিন।');
+    return;
+  }
+  openReader(paraStart(para) + page - 1);
+});
+
+/* ===== bookmarks ===== */
+function getBookmarks(){
+  try { var a = JSON.parse(localStorage.getItem('aq_bookmarks') || '[]'); return Array.isArray(a) ? a : []; }
+  catch (e) { return []; }
+}
+function setBookmarks(a){ try { localStorage.setItem('aq_bookmarks', JSON.stringify(a)); } catch (e) {} }
+function buildBookmarks(){
+  var a = getBookmarks().slice().sort(function(x, y){ return x - y; });
+  if (!a.length){
+    $('bmList').innerHTML = '<div class="empty">এখনো কোনো পৃষ্ঠা বুকমার্ক করা হয়নি।<br>পড়ার সময় উপরের "বুকমার্ক" বোতাম চাপলেই<br>সেই পৃষ্ঠাটি এখানে সংরক্ষিত থাকবে।</div>';
+    return;
+  }
+  var h = '';
+  a.forEach(function(pg){
+    var pa = paraOf(pg), su = surahOf(pg);
+    h += '<div class="bmitem"><button style="all:unset;flex:1;cursor:pointer" data-page="' + pg + '">' +
+      '<span class="tt"><b>পৃষ্ঠা ' + bn(pg) + '</b><span>পারা ' + bn(pa) + ' (' + HIFZ_PARA[pa - 1][0] + ') • সূরা ' + SURA_BN[su - 1] + '</span></span></button>' +
+      '<button class="del" data-del="' + pg + '">মুছুন</button></div>';
+  });
+  $('bmList').innerHTML = h;
+}
+$('bmList').addEventListener('click', function(e){
+  var d = e.target.closest('[data-del]');
+  if (d){
+    var pg = +d.getAttribute('data-del');
+    setBookmarks(getBookmarks().filter(function(x){ return x !== pg; }));
+    buildBookmarks(); toast('বুকমার্ক মোছা হয়েছে');
+  }
+});
+
+/* ===== resume strip ===== */
+function lastPage(){ try { return +localStorage.getItem('aq_last_page') || 0; } catch (e) { return 0; } }
+function buildResume(){
+  var lp = lastPage();
+  var strip = $('resumeStrip');
+  if (lp > 1){
+    strip.classList.remove('hidden');
+    var pa = paraOf(lp), su = surahOf(lp);
+    $('resumeTxt').textContent = 'পৃষ্ঠা ' + bn(lp) + ' • পারা ' + bn(pa) + ' • সূরা ' + SURA_BN[su - 1];
+  } else strip.classList.add('hidden');
+}
+$('resumeStrip').addEventListener('click', function(){ var lp = lastPage(); if (lp > 0) openReader(lp); });
+buildResume();
+
+/* ===== reader ===== */
+var cur = 1;
+function pageUrl(p){ return PAGE_DIR + 'page' + ('00' + p).slice(-3) + '.jpg'; }
+function prefetch(p){ if (p >= 1 && p <= TOTAL){ var im = new Image(); im.src = pageUrl(p); } }
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+function syncBmBtn(){
+  var on = getBookmarks().indexOf(cur) > -1;
+  $('bmBtn').classList.toggle('on', on);
+  $('bmBtn').textContent = on ? '✓ বুকমার্ক করা' : 'বুকমার্ক';
+}
+function openReader(p){
+  if (p < 1) p = 1; if (p > TOTAL) p = TOTAL;
+  cur = p;
+  VIEWS.forEach(function(v){ $('view-' + v).classList.add('hidden'); });
+  $('view-reader').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  renderPage();
+}
+function renderPage(){
+  try { localStorage.setItem('aq_last_page', String(cur)); } catch (e) {}
+  var img = $('pageImg');
+  img.onerror = function(){ toast('পৃষ্ঠাটি লোড হয়নি'); };
+  img.src = pageUrl(cur);
+  var pa = paraOf(cur), su = surahOf(cur);
+  $('rTitle').textContent = 'সূরা ' + SURA_BN[su - 1];
+  $('rSub').textContent = 'পারা ' + bn(pa) + ' — ' + HIFZ_PARA[pa - 1][0];
+  $('rLeft').textContent = 'পারা ' + bn(pa);
+  $('rMid').textContent = 'পৃষ্ঠা ' + bn(cur) + ' / ' + bn(TOTAL);
+  $('rRight').textContent = 'সূরা ' + SURA_BN[su - 1];
+  $('rProg').style.width = (cur / TOTAL * 100) + '%';
+  syncBmBtn();
+  prefetch(cur - 1); prefetch(cur + 1);
+}
+$('readerBack').addEventListener('click', function(){ show('home'); });
+$('bmBtn').addEventListener('click', function(){
+  var a = getBookmarks();
+  var i = a.indexOf(cur);
+  if (i > -1){ a.splice(i, 1); toast('বুকমার্ক সরানো হয়েছে'); }
+  else { a.push(cur); toast('পৃষ্ঠা ' + bn(cur) + ' বুকমার্ক করা হয়েছে'); }
+  setBookmarks(a); syncBmBtn();
+});
+/* Swipe ONLY page turning — the mushaf reads right-to-left:
+   swipe LEFT = next page, swipe RIGHT = previous page. */
+(function(){
+  var sx = 0, sy = 0, stage = $('stage');
+  function turn(dx, dy){
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      if (dx < 0 && cur < TOTAL){ cur++; renderPage(); }
+      else if (dx > 0 && cur > 1){ cur--; renderPage(); }
+    }
+  }
+  stage.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+  stage.addEventListener('touchend', function(e){ var t = e.changedTouches[0]; turn(t.clientX - sx, t.clientY - sy); }, { passive: true });
+  stage.addEventListener('mousedown', function(e){ sx = e.clientX; sy = e.clientY; });
+  stage.addEventListener('mouseup', function(e){ turn(e.clientX - sx, e.clientY - sy); });
+})();
+</script>
+</body>
+</html>
+
