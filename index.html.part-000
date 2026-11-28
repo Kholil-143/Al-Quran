@@ -200,6 +200,15 @@ main{max-width:560px; margin:0 auto; padding:16px 14px 40px}
   background:linear-gradient(180deg,rgba(2,18,13,.88),rgba(2,18,13,.55) 70%,transparent);
   padding:calc(10px + env(safe-area-inset-top)) 12px 18px;
   display:flex; align-items:center; gap:10px;
+  transition:opacity .35s ease, transform .35s ease;
+}
+/* Bars auto-hide while reading; a tap on the page brings them back.
+   The slim progress line (.track.slim) always stays visible. */
+#view-reader.bars-off .rbar{opacity:0; pointer-events:none; transform:translateY(-10px)}
+#view-reader.bars-off .rbar.bottom{transform:translateY(10px)}
+.track.slim{
+  position:absolute; left:0; right:0; bottom:0; z-index:4;
+  height:4px; border-radius:0; background:rgba(247,241,220,.16);
 }
 .rbar.bottom{
   top:auto; bottom:0; flex-direction:column; align-items:stretch; gap:7px;
@@ -383,8 +392,8 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
   </div>
   <div class="rbar bottom">
     <div class="pgline"><span id="rLeft">পারা ১</span><b id="rMid">পৃষ্ঠা ১ / ৬১০</b><span id="rRight">সূরা আল-ফাতিহা</span></div>
-    <div class="track"><i id="rProg" style="width:0%"></i></div>
   </div>
+  <div class="track slim"><i id="rProg" style="width:0%"></i></div>
 </section>
 
 <div id="toast"></div>
@@ -405,19 +414,48 @@ function toEn(v){ return String(v).replace(/[০-৯]/g, function(d){ return '�
 function $(id){ return document.getElementById(id); }
 
 var VIEWS = ['home','surah','para','goto','bookmarks','settings','contact'];
-function show(name){
+/* In-app view history: every sub-view is pushed onto the browser history
+   stack, so the phone's hardware back button steps back one screen
+   (sub-view -> home, reader -> the screen it was opened from) instead of
+   exiting the app. On the home screen nothing is pushed, so back exits
+   normally. No Capacitor App plugin is used (not available here). */
+var currentView = 'home';
+var histDepth = 0;
+function renderView(name){
   VIEWS.forEach(function(v){ $('view-' + v).classList.toggle('hidden', v !== name); });
   $('view-reader').classList.add('hidden');
+  $('view-reader').classList.remove('bars-off');
+  if (typeof barsTimer !== 'undefined' && barsTimer){ clearTimeout(barsTimer); barsTimer = null; }
   document.body.style.overflow = '';
   window.scrollTo({ top: 0 });
   if (name === 'bookmarks') buildBookmarks();
   if (name === 'home') buildResume();
+  currentView = name;
 }
+function show(name){
+  if (name === currentView){ renderView(name); return; }
+  try { history.pushState({ v: name }, ''); histDepth++; } catch (e) {}
+  renderView(name);
+}
+function goBack(){
+  if (histDepth > 0){ history.back(); }
+  else {
+    try { history.replaceState({ v: 'home' }, ''); } catch (e) {}
+    renderView('home');
+  }
+}
+window.addEventListener('popstate', function(e){
+  if (histDepth > 0) histDepth--;
+  var v = (e.state && e.state.v) ? e.state.v : 'home';
+  if (v === 'reader'){ renderReaderView(); renderPage(); }
+  else renderView(v);
+});
+try { history.replaceState({ v: 'home' }, ''); } catch (e) {}
 document.querySelectorAll('[data-go]').forEach(function(b){
   b.addEventListener('click', function(){ show(b.getAttribute('data-go')); });
 });
 document.querySelectorAll('[data-back]').forEach(function(b){
-  b.addEventListener('click', function(){ show('home'); });
+  b.addEventListener('click', function(){ goBack(); });
 });
 
 /* ===== lists ===== */
@@ -530,12 +568,19 @@ function syncBmBtn(){
   $('bmBtn').classList.toggle('on', on);
   $('bmBtn').textContent = on ? '✓ বুকমার্ক করা' : 'বুকমার্ক';
 }
-function openReader(p){
-  if (p < 1) p = 1; if (p > TOTAL) p = TOTAL;
-  cur = p;
+function renderReaderView(){
   VIEWS.forEach(function(v){ $('view-' + v).classList.add('hidden'); });
   $('view-reader').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
+  currentView = 'reader';
+}
+function openReader(p){
+  if (p < 1) p = 1; if (p > TOTAL) p = TOTAL;
+  cur = p;
+  if (currentView !== 'reader'){
+    try { history.pushState({ v: 'reader' }, ''); histDepth++; } catch (e) {}
+  }
+  renderReaderView();
   renderPage();
 }
 function renderPage(){
@@ -545,15 +590,33 @@ function renderPage(){
   img.src = pageUrl(cur);
   var pa = paraOf(cur), su = surahOf(cur);
   $('rTitle').textContent = 'সূরা ' + SURA_BN[su - 1];
-  $('rSub').textContent = 'পারা ' + bn(pa) + ' — ' + HIFZ_PARA[pa - 1][0];
+  $('rSub').textContent = 'পারা ' + bn(pa) + ' — ' + HIFZ_PARA[pa - 1][0] + ' • পৃষ্ঠা ' + bn(cur);
   $('rLeft').textContent = 'পারা ' + bn(pa);
   $('rMid').textContent = 'পৃষ্ঠা ' + bn(cur) + ' / ' + bn(TOTAL);
   $('rRight').textContent = 'সূরা ' + SURA_BN[su - 1];
   $('rProg').style.width = (cur / TOTAL * 100) + '%';
   syncBmBtn();
   prefetch(cur - 1); prefetch(cur + 1);
+  showBars();
 }
-$('readerBack').addEventListener('click', function(){ show('home'); });
+/* Reader overlay bars: visible when the reader opens and briefly after
+   each page turn, then fade out after ~3 seconds so the page fills the
+   whole display. A single tap on the page toggles them show/hide.
+   The slim progress line at the very bottom always stays visible. */
+var barsTimer = null;
+function showBars(){
+  $('view-reader').classList.remove('bars-off');
+  if (barsTimer) clearTimeout(barsTimer);
+  barsTimer = setTimeout(function(){ $('view-reader').classList.add('bars-off'); }, 3000);
+}
+function toggleBars(){
+  if ($('view-reader').classList.contains('bars-off')) showBars();
+  else {
+    if (barsTimer) clearTimeout(barsTimer);
+    $('view-reader').classList.add('bars-off');
+  }
+}
+$('readerBack').addEventListener('click', function(){ goBack(); });
 $('bmBtn').addEventListener('click', function(){
   var a = getBookmarks();
   var i = a.indexOf(cur);
@@ -571,10 +634,16 @@ $('bmBtn').addEventListener('click', function(){
       else if (dx > 0 && cur > 1){ cur--; renderPage(); }
     }
   }
+  function release(dx, dy){
+    /* A tap (almost no movement) toggles the overlay bars; anything
+       bigger is treated as a swipe for page turning. */
+    if (Math.abs(dx) < 12 && Math.abs(dy) < 12){ toggleBars(); return; }
+    turn(dx, dy);
+  }
   stage.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
-  stage.addEventListener('touchend', function(e){ var t = e.changedTouches[0]; turn(t.clientX - sx, t.clientY - sy); }, { passive: true });
+  stage.addEventListener('touchend', function(e){ var t = e.changedTouches[0]; release(t.clientX - sx, t.clientY - sy); }, { passive: true });
   stage.addEventListener('mousedown', function(e){ sx = e.clientX; sy = e.clientY; });
-  stage.addEventListener('mouseup', function(e){ turn(e.clientX - sx, e.clientY - sy); });
+  stage.addEventListener('mouseup', function(e){ release(e.clientX - sx, e.clientY - sy); });
 })();
 </script>
 </body>
