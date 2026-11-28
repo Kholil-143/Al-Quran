@@ -346,7 +346,7 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
     <div class="setcard">
       <img src="assets/icon-512.png" alt="আল কোরআন লোগো">
       <h3>Al Quran</h3>
-      <p>সংস্করণ ১.৪<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
+      <p>সংস্করণ ১.৫<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
       <div class="cbtns one">
         <a class="cbtn" href="https://github.com/Kholil-143/Al-Quran/releases/latest" target="_blank" rel="noopener">⬆️ আপডেট করুন</a>
       </div>
@@ -453,18 +453,35 @@ function armSentinel(){
   if (sentinelArmed) return;
   try { history.pushState({ aq: 1 }, ''); sentinelArmed = true; } catch (e) {}
 }
+/* Scroll restoration (v1.5): every list/menu view remembers how far
+   it was scrolled; pressing Back returns to that exact place instead
+   of jumping to the top of the list. */
+var scrollPos = {};
+function saveScroll(){
+  if (currentView !== 'reader') scrollPos[currentView] = window.scrollY || window.pageYOffset || 0;
+}
+function restoreScroll(name){
+  var y = scrollPos[name] || 0;
+  if (!y) return;
+  requestAnimationFrame(function(){
+    window.scrollTo(0, y);
+    setTimeout(function(){ window.scrollTo(0, y); }, 80);
+  });
+}
 function renderTop(){
   var top = navStack[navStack.length - 1];
   if (top === 'reader') renderReaderView();
-  else renderView(top);
+  else renderView(top, true);
 }
-function renderView(name){
+function renderView(name, keepScroll){
+  saveScroll();
   VIEWS.forEach(function(v){ $('view-' + v).classList.toggle('hidden', v !== name); });
   $('view-reader').classList.add('hidden');
   $('view-reader').classList.remove('bars-off');
   if (typeof barsTimer !== 'undefined' && barsTimer){ clearTimeout(barsTimer); barsTimer = null; }
   document.body.style.overflow = '';
-  window.scrollTo({ top: 0 });
+  if (keepScroll) restoreScroll(name);
+  else window.scrollTo({ top: 0 });
   if (name === 'bookmarks') buildBookmarks();
   if (name === 'settings') applySettingsUI();
   if (name === 'home') buildResume();
@@ -472,7 +489,7 @@ function renderView(name){
   keepAwake(false);
 }
 function show(name){
-  if (name === currentView){ renderView(name); return; }
+  if (name === currentView){ renderView(name, true); return; }
   navStack.push(name);
   renderView(name);
   armSentinel();
@@ -675,6 +692,7 @@ function openReader(p){
   if (p < 1) p = 1; if (p > TOTAL) p = TOTAL;
   cur = p;
   if (navStack[navStack.length - 1] !== 'reader') navStack.push('reader');
+  saveScroll();
   renderReaderView();
   renderPage();
   armSentinel();
