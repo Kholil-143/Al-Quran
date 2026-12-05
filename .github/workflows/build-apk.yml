@@ -67,26 +67,26 @@ jobs:
         run: |
           bash setup/install.sh
 
-      - name: Build debug APK
+      - name: Build release APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Al-Quran-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
-      - name: Publish release v1.8
+      - name: Publish release v1.9
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk Al-Quran.apk
+          cp android/app/build/outputs/apk/release/app-release.apk Al-Quran.apk
           ls -la Al-Quran.apk
-          if ! gh release view v1.8 > /dev/null 2>&1; then
-            gh release create v1.8 --title "আল কোরআন v1.8" --notes "আল কোরআন — হাফেজি কোরআন শরীফ (১৫ লাইন, ৬১০ পৃষ্ঠা)। সম্পূর্ণ অফলাইন: সব পৃষ্ঠা অ্যাপের ভেতরেই আছে। সূরা ইনডেক্স, পারা ইনডেক্স, পৃষ্ঠায় যান, বুকমার্ক ও সেটিংস। v1.6-এ নতুন: স্ক্রল মনে রাখা — সূরা ইনডেক্স, পারা ইনডেক্স বা বুকমার্ক তালিকায় নিচে নেমে কোনো পৃষ্ঠা খুলে ব্যাক করলে তালিকা এখন একদম উপরে না গিয়ে ঠিক আগের জায়গাতেই ফিরে আসে।"
+          if ! gh release view v1.9 > /dev/null 2>&1; then
+            gh release create v1.9 --title "আল কোরআন v1.9" --notes "আল কোরআন — হাফেজি কোরআন শরীফ (১৫ লাইন, ৬১০ পৃষ্ঠা)। সম্পূর্ণ অফলাইন: সব পৃষ্ঠা অ্যাপের ভেতরেই আছে। সূরা ইনডেক্স, পারা ইনডেক্স, পৃষ্ঠায় যান, বুকমার্ক ও সেটিংস। v1.9-এ নতুন: (১) নতুন লোগো — হালকা ক্রিম পটভূমিতে সবুজ কোরআন ও সোনালি রেহাল; (২) সেটিংসের 'সব বুকমার্ক মুছে ফেলুন' বোতাম এখন মাঝখানে; (৩) সেটিংসের 'আপডেট করুন' বোতাম সরানো হয়েছে — এখন নতুন সংস্করণ এলে অ্যাপ নিজে থেকেই পপআপে জানিয়ে দেবে; (৪) সেটিংসে Muslim Path অ্যাপের লোগোসহ ডাউনলোড বোতাম; (৫) নতুন থিম — গাঢ় নেভি নীল ও সোনালি, ডিজাইন আগের মতোই।"
           fi
-          gh release upload v1.8 Al-Quran.apk --clobber
+          gh release upload v1.9 Al-Quran.apk --clobber
