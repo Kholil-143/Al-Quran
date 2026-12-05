@@ -2,7 +2,7 @@
 # Al Quran — project setup installer.
 # Runs in GitHub Actions AFTER: npm install && npx cap add android && npx cap sync android
 # 1) Installs the launcher icon from icon/res (base64, split where needed)
-# 2) Sets the app version (versionCode 9 / versionName "1.8")
+# 2) Sets the app version (versionCode 10 / versionName "1.9")
 # 3) Installs the owner's fixed signing keystore and points debug+release
 #    builds at it, so every build is signed with the same key.
 set -euo pipefail
@@ -48,17 +48,17 @@ else
 fi
 
 # --- 2) App version -----------------------------------------------------------
-echo "Setting app version (versionName 1.8, versionCode 9)..."
+echo "Setting app version (versionName 1.9, versionCode 10)..."
 python3 - "$APP/build.gradle" <<'PYEOF'
 import sys, re
 path = sys.argv[1]
 s = open(path).read()
-s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 9', s, count=1)
-s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "1.8"', s, count=1)
+s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 10', s, count=1)
+s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "1.9"', s, count=1)
 if n1 != 1 or n2 != 1:
     sys.exit('ERROR: versionCode/versionName not found in ' + path)
 open(path, 'w').write(s)
-print('app/build.gradle: versionCode 9, versionName "1.8"')
+print('app/build.gradle: versionCode 10, versionName "1.9"')
 PYEOF
 
 # --- 3) Fixed signing keystore ------------------------------------------------
@@ -77,6 +77,7 @@ if 'daily-islam.p12' not in s:
             keyAlias 'android'
             keyPassword 'dailyislam143'
             storeType 'PKCS12'
+            enableV3Signing true
         }
     }
 """

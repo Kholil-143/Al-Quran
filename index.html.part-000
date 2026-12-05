@@ -350,10 +350,7 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
     <div class="setcard">
       <img src="assets/icon-512.png" alt="আল কোরআন লোগো">
       <h3>Al Quran</h3>
-      <p>সংস্করণ ১.৮<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
-      <div class="cbtns one">
-        <a class="cbtn" href="https://github.com/Kholil-143/Al-Quran/releases/latest" target="_blank" rel="noopener">⬆️ আপডেট করুন</a>
-      </div>
+      <p>সংস্করণ ১.৯<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
     </div>
     <div class="setcard">
       <h3>পড়ার সুবিধা</h3>
@@ -373,7 +370,7 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
     <div class="setcard">
       <h3>বুকমার্ক</h3>
       <p>সব বুকমার্ক একসাথে মুছে ফেলতে চাইলে নিচের বোতামে পরপর দুইবার চাপুন।</p>
-      <div class="cbtns">
+      <div class="cbtns one">
         <button class="cbtn" id="bmClear" type="button">🗑️ সব বুকমার্ক মুছে ফেলুন</button>
       </div>
     </div>
@@ -834,6 +831,77 @@ $('bmBtn').addEventListener('click', function(){
      (on, then instantly off), so they never seemed to come back. */
   stage.addEventListener('mousedown', function(e){ if (Date.now() - lastTouch < 800) return; mouseActive = true; sx = e.clientX; sy = e.clientY; st = Date.now(); });
   stage.addEventListener('mouseup', function(e){ if (Date.now() - lastTouch < 800 || !mouseActive) return; mouseActive = false; release(e.clientX - sx, e.clientY - sy, Date.now() - st); });
+})();
+</script>
+
+<div id="updModal" style="display:none; position:fixed; inset:0; z-index:1200; background:rgba(3,35,26,.62); align-items:center; justify-content:center; padding:20px">
+  <div style="background:var(--card); color:var(--ink); border:1.5px solid var(--gold); border-radius:18px; max-width:420px; width:100%; padding:22px 20px 18px; box-shadow:0 18px 50px rgba(0,0,0,.45); text-align:center">
+    <img src="assets/icon-512.png" alt="আল কোরআন লোগো" style="width:72px; height:72px; border-radius:18px; border:2px solid var(--gold)">
+    <h3 style="margin:10px 0 8px; font-size:20px; color:var(--g950)">নতুন আপডেট এসেছে</h3>
+    <p id="updMsg" style="margin:0; font-size:15.5px; line-height:1.55"></p>
+    <div style="display:flex; justify-content:space-between; gap:10px; margin-top:16px">
+      <button id="updLater" type="button" style="background:transparent; border:1.6px solid var(--gold); color:var(--g900); border-radius:12px; padding:11px 22px; font:inherit; font-weight:700; cursor:pointer">পরে</button>
+      <a id="updDl" href="https://github.com/Kholil-143/Al-Quran/releases/latest/download/Al-Quran.apk" target="_blank" rel="noopener" style="background:linear-gradient(120deg,var(--g800),var(--g900)); border:1.6px solid var(--gold); color:var(--cream); border-radius:12px; padding:11px 22px; font:inherit; font-weight:700; text-decoration:none">⬇️ ডাউনলোড করুন</a>
+    </div>
+  </div>
+</div>
+<script>
+/* Update checker (v1.9) — same pattern as Muslim Path: check the latest
+   GitHub release of Kholil-143/Al-Quran on start and on return to the
+   foreground; API first, /releases/latest page redirect as fallback,
+   up to 3 quiet retries, and a popup ONLY when a newer version exists.
+   All failures are silent — this app is offline-first and must never
+   block or nag. The old Settings "আপডেট করুন" button was removed. */
+(function(){
+  var CURRENT = '1.9';
+  var LATEST_PAGE = 'https://github.com/Kholil-143/Al-Quran/releases/latest';
+  var shown = false, tries = 0, lastRun = 0;
+  function $(id){ return document.getElementById(id); }
+  function bnNum(t){
+    try { if (typeof bn === 'function') return bn(t); } catch(e){}
+    return String(t).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; });
+  }
+  function parseV(t){ return String(t || '').replace(/^v/i, '').split('.').map(function(x){ return parseInt(x, 10) || 0; }); }
+  function isNewer(a, b){ var x = parseV(a), y = parseV(b); for (var i = 0; i < Math.max(x.length, y.length); i++){ var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return false; }
+  function show(tag){
+    if (shown) return;
+    try { if (localStorage.getItem('aq_upd_dismissed') === tag) return; } catch(e){}
+    var m = $('updModal'); if (!m) return;
+    shown = true;
+    $('updMsg').textContent = 'আল কোরআন-এর নতুন সংস্করণ ' + bnNum(String(tag).replace(/^v/i, '')) + ' এসেছে। নতুন সুবিধা ও উন্নতি পেতে এখনই আপডেট করুন।';
+    m.style.display = 'flex';
+    $('updLater').onclick = function(){ try { localStorage.setItem('aq_upd_dismissed', tag); } catch(e){} m.style.display = 'none'; };
+  }
+  function found(tag){ if (tag && isNewer(tag, CURRENT)) show(tag); }
+  function checkViaPage(){
+    return fetch(LATEST_PAGE, { credentials: 'omit' }).then(function(r){
+      var m = /\/tag\/(v[0-9][^/?#]*)/.exec(r.url || '');
+      if (m) return decodeURIComponent(m[1]);
+      throw new Error('notag');
+    });
+  }
+  function scheduleRetry(){
+    if (shown || tries >= 3) return;
+    setTimeout(check, tries === 1 ? 20000 : 60000);
+  }
+  function check(){
+    if (shown) return;
+    lastRun = Date.now(); tries++;
+    try {
+      if (!window.fetch) return;
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var to = ctl ? setTimeout(function(){ try { ctl.abort(); } catch(e){} }, 10000) : null;
+      fetch('https://api.github.com/repos/Kholil-143/Al-Quran/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined })
+        .then(function(r){ if (to) clearTimeout(to); if (!r.ok) throw new Error('bad'); return r.json(); })
+        .then(function(j){ var tag = j && j.tag_name; if (tag) found(tag); else throw new Error('notag'); })
+        .catch(function(){ checkViaPage().then(found).catch(function(){ scheduleRetry(); }); });
+    } catch(e){ scheduleRetry(); }
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && !shown && Date.now() - lastRun > 5 * 60000){ tries = 0; check(); }
+  });
+  if (document.readyState === 'complete') setTimeout(check, 2500);
+  else window.addEventListener('load', function(){ setTimeout(check, 2500); });
 })();
 </script>
 </body>
