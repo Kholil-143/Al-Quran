@@ -374,6 +374,14 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
         <button class="cbtn" id="bmClear" type="button">🗑️ সব বুকমার্ক মুছে ফেলুন</button>
       </div>
     </div>
+    <div class="setcard">
+      <img src="assets/app-muslimpath.png" alt="Muslim Path অ্যাপের লোগো">
+      <h3>Muslim Path</h3>
+      <p>আমাদের আরেকটি অ্যাপ — নামাজের সময়সূচি, কিবলা কম্পাস, দোয়া, হাদিস ও তাসবিহসহ পূর্ণাঙ্গ ইসলামিক অ্যাপ।</p>
+      <div class="cbtns one" style="margin-top:14px">
+        <a class="cbtn" href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk" target="_blank" rel="noopener">⬇ ডাউনলোড করুন</a>
+      </div>
+    </div>
     <div class="owner">
       <div class="lbl">অ্যাপের মালিক</div>
       <div class="name">হাফেজ খলিলুর রহমান</div>
