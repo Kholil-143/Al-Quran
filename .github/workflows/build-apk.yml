@@ -80,13 +80,13 @@ jobs:
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
-      - name: Publish release v2.3
+      - name: Publish release v2.4
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk Al-Quran.apk
           ls -la Al-Quran.apk
-          if ! gh release view v2.3 > /dev/null 2>&1; then
-            gh release create v2.3 --title "আল কোরআন v2.3" --notes "আল কোরআন — হাফেজি কোরআন শরীফ (১৫ লাইন, ৬১০ পৃষ্ঠা)। সম্পূর্ণ অফলাইন: সব পৃষ্ঠা অ্যাপের ভেতরেই আছে। সূরা ইনডেক্স, পারা ইনডেক্স, পৃষ্ঠায় যান, বুকমার্ক ও সেটিংস। v2.3-এ নতুন: লোগোটি আরও জুম আউট করে বসানো হয়েছে — আইকনে রেহালের চারপাশে এবার অনেকটা জায়গা থাকবে, কোনো পাশ থেকেই কাটবে না। এই সংস্করণে লোগো ছাড়া আর কোনো পরিবর্তন নেই।"
+          if ! gh release view v2.4 > /dev/null 2>&1; then
+            gh release create v2.4 --title "আল কোরআন v2.4" --notes "আল কোরআন — হাফেজি কোরআন শরীফ (১৫ লাইন, ৬১০ পৃষ্ঠা)। সম্পূর্ণ অফলাইন: সব পৃষ্ঠা অ্যাপের ভেতরেই আছে। সূরা ইনডেক্স, পারা ইনডেক্স, পৃষ্ঠায় যান, বুকমার্ক ও সেটিংস। v2.4-এ শুধু আইকনের সংশোধন: লঞ্চার আইকনটি অনুমোদিত আকারে বসানো হয়েছে। এই সংস্করণে আর কোনো পরিবর্তন নেই।"
           fi
-          gh release upload v2.3 Al-Quran.apk --clobber
+          gh release upload v2.4 Al-Quran.apk --clobber
