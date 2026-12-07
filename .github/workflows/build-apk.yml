@@ -80,13 +80,13 @@ jobs:
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
-      - name: Publish release v2.0
+      - name: Publish release v2.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk Al-Quran.apk
           ls -la Al-Quran.apk
-          if ! gh release view v2.0 > /dev/null 2>&1; then
-            gh release create v2.0 --title "আল কোরআন v2.0" --notes "আল কোরআন — হাফেজি কোরআন শরীফ (১৫ লাইন, ৬১০ পৃষ্ঠা)। সম্পূর্ণ অফলাইন: সব পৃষ্ঠা অ্যাপের ভেতরেই আছে। সূরা ইনডেক্স, পারা ইনডেক্স, পৃষ্ঠায় যান, বুকমার্ক ও সেটিংস। v2.0-এ নতুন: (১) নতুন লোগো — হালকা ক্রিম পটভূমিতে সবুজ কোরআন ও সোনালি রেহাল; (২) সেটিংসের 'সব বুকমার্ক মুছে ফেলুন' বোতাম এখন মাঝখানে; (৩) সেটিংসের 'আপডেট করুন' বোতাম সরানো হয়েছে — এখন নতুন সংস্করণ এলে অ্যাপ নিজে থেকেই পপআপে জানিয়ে দেবে; (৪) সেটিংসে Muslim Path অ্যাপের লোগোসহ ডাউনলোড বোতাম; (৫) নতুন থিম — গাঢ় নেভি নীল ও সোনালি, ডিজাইন আগের মতোই।"
+          if ! gh release view v2.1 > /dev/null 2>&1; then
+            gh release create v2.1 --title "আল কোরআন v2.1" --notes "আল কোরআন — হাফেজি কোরআন শরীফ (১৫ লাইন, ৬১০ পৃষ্ঠা)। সম্পূর্ণ অফলাইন: সব পৃষ্ঠা অ্যাপের ভেতরেই আছে। সূরা ইনডেক্স, পারা ইনডেক্স, পৃষ্ঠায় যান, বুকমার্ক ও সেটিংস। v2.1-এ নতুন: নতুন লোগো — গাঢ় রাজকীয় নেভি পটভূমিতে কারুকাজ করা কাঠের রেহালে খোলা কোরআন, ওপরে সোনালি হরফে القرآن الكريم। এই সংস্করণে লোগো ছাড়া আর কোনো পরিবর্তন নেই।"
           fi
-          gh release upload v2.0 Al-Quran.apk --clobber
+          gh release upload v2.1 Al-Quran.apk --clobber
