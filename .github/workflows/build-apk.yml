@@ -51,8 +51,9 @@ jobs:
           curl -sL https://codeload.github.com/Kholil-143/hafezi-quran-pages/tar.gz/refs/heads/main -o /tmp/hafezi.tar.gz
           tar -xzf /tmp/hafezi.tar.gz -C /tmp
           mkdir -p www/pages
-          cp /tmp/hafezi-quran-pages-main/pages/page*.jpg www/pages/
-          count=$(ls www/pages/page*.jpg | wc -l)
+          pip install --quiet pillow
+          python3 setup/convert_pages.py /tmp/hafezi-quran-pages-main/pages www/pages
+          count=$(ls www/pages/page*.webp | wc -l)
           echo "Bundled pages: $count"
           test "$count" = "610"
           du -sh www/pages
@@ -80,13 +81,13 @@ jobs:
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
-      - name: Publish release v2.4
+      - name: Publish release v2.5
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk Al-Quran.apk
           ls -la Al-Quran.apk
-          if ! gh release view v2.4 > /dev/null 2>&1; then
-            gh release create v2.4 --title "আল কোরআন v2.4" --notes "আল কোরআন — হাফেজি কোরআন শরীফ (১৫ লাইন, ৬১০ পৃষ্ঠা)। সম্পূর্ণ অফলাইন: সব পৃষ্ঠা অ্যাপের ভেতরেই আছে। সূরা ইনডেক্স, পারা ইনডেক্স, পৃষ্ঠায় যান, বুকমার্ক ও সেটিংস। v2.4-এ শুধু আইকনের সংশোধন: লঞ্চার আইকনটি অনুমোদিত আকারে বসানো হয়েছে। এই সংস্করণে আর কোনো পরিবর্তন নেই।"
+          if ! gh release view v2.5 > /dev/null 2>&1; then
+            gh release create v2.5 --title "Hafezi Quran v2.5" --notes "Hafezi Quran v2.5 renames the app to Hafezi Quran and shrinks the APK to about 66 MB by bundling the same 610 Hafezi pages as WebP at unchanged resolution."
           fi
-          gh release upload v2.4 Al-Quran.apk --clobber
+          gh release upload v2.5 Al-Quran.apk --clobber
