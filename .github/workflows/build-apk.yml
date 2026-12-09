@@ -51,7 +51,7 @@ jobs:
           curl -sL https://codeload.github.com/Kholil-143/hafezi-quran-pages/tar.gz/refs/heads/main -o /tmp/hafezi.tar.gz
           tar -xzf /tmp/hafezi.tar.gz -C /tmp
           mkdir -p www/pages
-          pip install --quiet pillow
+          pip install --quiet pillow==10.2.0
           python3 setup/convert_pages.py /tmp/hafezi-quran-pages-main/pages www/pages
           count=$(ls www/pages/page*.webp | wc -l)
           echo "Bundled pages: $count"
@@ -62,32 +62,34 @@ jobs:
         run: |
           npm install
           npx cap add android
-          npx cap sync android
 
-      - name: Install icon, version and signing
+      - name: Configure Capacitor for Android
         run: |
-          bash setup/install.sh
+          cp signing/capacitor.config.json capacitor.config.json
 
-      - name: Build release APK
-        working-directory: android
+      - name: Update app name and package id
         run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease
+          python3 setup/update_config.py
+
+      - name: Build Android APK
+        run: |
+          npm run build:android
+
+      - name: Rename and verify APK
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Hafezi-Quran.apk
+          ls -la Hafezi-Quran.apk
+          test -f Hafezi-Quran.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Al-Quran-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
-          if-no-files-found: error
+          path: Hafezi-Quran.apk
 
-      - name: Publish release v2.5
+      - name: Publish to GitHub Release v2.5
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk Al-Quran.apk
-          ls -la Al-Quran.apk
-          if ! gh release view v2.5 > /dev/null 2>&1; then
-            gh release create v2.5 --title "Hafezi Quran v2.5" --notes "Hafezi Quran v2.5 renames the app to Hafezi Quran and shrinks the APK to about 66 MB by bundling the same 610 Hafezi pages as WebP at unchanged resolution."
-          fi
-          gh release upload v2.5 Al-Quran.apk --clobber
+          gh release create v2.5 --title "Hafezi Quran v2.5" --notes "Hafezi Quran Android app — 610 pages, fully offline" --target main || true
+          gh release upload v2.5 Hafezi-Quran.apk --clobber
