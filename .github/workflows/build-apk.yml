@@ -46,6 +46,11 @@ jobs:
           cp -r assets www/assets
           rm -f www/assets/*.b64 www/assets/*.part-*
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Bundle all 610 Hafezi Quran pages (fully offline app)
         run: |
           curl -sL https://codeload.github.com/Kholil-143/hafezi-quran-pages/tar.gz/refs/heads/main -o /tmp/hafezi.tar.gz
