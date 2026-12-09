@@ -849,20 +849,20 @@ $('bmBtn').addEventListener('click', function(){
     <p id="updMsg" style="margin:0; font-size:15.5px; line-height:1.55"></p>
     <div style="display:flex; justify-content:space-between; gap:10px; margin-top:16px">
       <button id="updLater" type="button" style="background:transparent; border:1.6px solid var(--gold); color:var(--g900); border-radius:12px; padding:11px 22px; font:inherit; font-weight:700; cursor:pointer">পরে</button>
-      <a id="updDl" href="https://github.com/Kholil-143/Al-Quran/releases/latest/download/Al-Quran.apk" target="_blank" rel="noopener" style="background:linear-gradient(120deg,var(--g800),var(--g900)); border:1.6px solid var(--gold); color:var(--cream); border-radius:12px; padding:11px 22px; font:inherit; font-weight:700; text-decoration:none">⬇️ ডাউনলোড করুন</a>
+      <a id="updDl" href="https://github.com/Kholil-143/Hafezi-Quran/releases/latest/download/Hafezi-Quran.apk" target="_blank" rel="noopener" style="background:linear-gradient(120deg,var(--g800),var(--g900)); border:1.6px solid var(--gold); color:var(--cream); border-radius:12px; padding:11px 22px; font:inherit; font-weight:700; text-decoration:none">⬇️ ডাউনলোড করুন</a>
     </div>
   </div>
 </div>
 <script>
 /* Update checker (v2.1) — same pattern as Muslim Path: check the latest
-   GitHub release of Kholil-143/Al-Quran on start and on return to the
+   GitHub release of Kholil-143/Hafezi-Quran on start and on return to the
    foreground; API first, /releases/latest page redirect as fallback,
    up to 3 quiet retries, and a popup ONLY when a newer version exists.
    All failures are silent — this app is offline-first and must never
    block or nag. The old Settings "আপডেট করুন" button was removed. */
 (function(){
   var CURRENT = '2.1';
-  var LATEST_PAGE = 'https://github.com/Kholil-143/Al-Quran/releases/latest';
+  var LATEST_PAGE = 'https://github.com/Kholil-143/Hafezi-Quran/releases/latest';
   var shown = false, tries = 0, lastRun = 0;
   function $(id){ return document.getElementById(id); }
   function bnNum(t){
@@ -899,7 +899,7 @@ $('bmBtn').addEventListener('click', function(){
       if (!window.fetch) return;
       var ctl = ('AbortController' in window) ? new AbortController() : null;
       var to = ctl ? setTimeout(function(){ try { ctl.abort(); } catch(e){} }, 10000) : null;
-      fetch('https://api.github.com/repos/Kholil-143/Al-Quran/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined })
+      fetch('https://api.github.com/repos/Kholil-143/Hafezi-Quran/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined })
         .then(function(r){ if (to) clearTimeout(to); if (!r.ok) throw new Error('bad'); return r.json(); })
         .then(function(j){ var tag = j && j.tag_name; if (tag) found(tag); else throw new Error('notag'); })
         .catch(function(){ checkViaPage().then(found).catch(function(){ scheduleRetry(); }); });
