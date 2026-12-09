@@ -67,34 +67,32 @@ jobs:
         run: |
           npm install
           npx cap add android
+          npx cap sync android
 
-      - name: Configure Capacitor for Android
+      - name: Install icon, version and signing
         run: |
-          cp signing/capacitor.config.json capacitor.config.json
+          bash setup/install.sh
 
-      - name: Update app name and package id
+      - name: Build release APK
+        working-directory: android
         run: |
-          python3 setup/update_config.py
-
-      - name: Build Android APK
-        run: |
-          npm run build:android
-
-      - name: Rename and verify APK
-        run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk Hafezi-Quran.apk
-          ls -la Hafezi-Quran.apk
-          test -f Hafezi-Quran.apk
+          chmod +x gradlew
+          ./gradlew assembleRelease
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Al-Quran-APK
-          path: Hafezi-Quran.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
 
-      - name: Publish to GitHub Release v2.5
+      - name: Publish release v2.5
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.5 --title "Hafezi Quran v2.5" --notes "Hafezi Quran Android app — 610 pages, fully offline" --target main || true
+          cp android/app/build/outputs/apk/release/app-release.apk Hafezi-Quran.apk
+          ls -la Hafezi-Quran.apk
+          if ! gh release view v2.5 > /dev/null 2>&1; then
+            gh release create v2.5 --title "Hafezi Quran v2.5" --notes "Hafezi Quran v2.5 renames the app to Hafezi Quran and shrinks the APK to under 70 MB by bundling the same 610 Hafezi pages as WebP at unchanged resolution."
+          fi
           gh release upload v2.5 Hafezi-Quran.apk --clobber
