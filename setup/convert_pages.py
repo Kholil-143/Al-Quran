@@ -11,7 +11,7 @@ from PIL import Image
 
 def main():
     src_dir, dst_dir = sys.argv[1], sys.argv[2]
-    quality = int(sys.argv[3]) if len(sys.argv) > 3 else 40
+    quality = int(sys.argv[3]) if len(sys.argv) > 3 else 25
     os.makedirs(dst_dir, exist_ok=True)
     srcs = sorted(glob.glob(os.path.join(src_dir, "page*.jpg")))
     if len(srcs) != 610:
