@@ -350,7 +350,7 @@ footer{text-align:center; color:var(--mut); font-size:12px; padding:0 16px 26px}
     <div class="setcard">
       <img src="assets/icon-512.png" alt="হাফেজি কোরআন লোগো">
       <h3>Hafezi Quran</h3>
-      <p>সংস্করণ ২.৬<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
+      <p>সংস্করণ ২.৭<br>বাংলাদেশি হাফেজি ছাপার পূর্ণাঙ্গ কোরআন শরীফ — ১৫ লাইন, ৬১০ পৃষ্ঠা।<br>সব ৬১০ পৃষ্ঠা অ্যাপের ভেতরেই সংরক্ষিত — ইন্টারনেট ছাড়াই যেকোনো সময় পড়ুন।</p>
     </div>
     <div class="setcard">
       <h3>পড়ার সুবিধা</h3>
@@ -861,7 +861,7 @@ $('bmBtn').addEventListener('click', function(){
    All failures are silent — this app is offline-first and must never
    block or nag. The old Settings "আপডেট করুন" button was removed. */
 (function(){
-  var CURRENT = '2.6';
+  var CURRENT = '2.7';
   var LATEST_PAGE = 'https://github.com/Kholil-143/Hafezi-Quran/releases/latest';
   var shown = false, tries = 0, lastRun = 0;
   function $(id){ return document.getElementById(id); }
